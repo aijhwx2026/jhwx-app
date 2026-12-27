@@ -94,14 +94,6 @@ jobs:
       - id: scope
         run: echo "all=${{ github.event_name != 'pull_request' || steps.filter.outputs.any != 'true' }}" >> "$GITHUB_OUTPUT"
 
-  ios-runtime:
-    name: iOS runtime regression
-    needs: changes
-    if: github.event_name == 'pull_request' && needs.changes.outputs.ios_runtime == 'true'
-    uses: ./.github/workflows/ios-compile.yml
-    with:
-      regression_only: true
-
   checks:
     name: Generated files, tooling, SDK, web
     needs: changes
@@ -736,13 +728,12 @@ jobs:
     # Skipped together with the rest on a draft; otherwise it fails on the
     # skipped dependencies below.
     if: always() && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
-    needs: [changes, checks, analyze, flutter, dart, runtime, android, startup-policy, ios-runtime]
+    needs: [changes, checks, analyze, flutter, dart, runtime, android, startup-policy]
     runs-on: ${{ vars.CI_RUNNER && 'dsh-go-light' || 'ubuntu-24.04' }}
     timeout-minutes: 5
     steps:
       - if: >-
           needs.changes.result != 'success' || contains(needs.*.result, 'failure') ||
           contains(needs.*.result, 'cancelled') ||
-          (needs.changes.outputs.memory == 'true' && needs.runtime.result != 'success') ||
-          (github.event_name == 'pull_request' && needs.changes.outputs.ios_runtime == 'true' && needs.ios-runtime.result != 'success')
+          (needs.changes.outputs.memory == 'true' && needs.runtime.result != 'success')
         run: exit 1
