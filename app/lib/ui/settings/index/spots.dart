@@ -105,6 +105,7 @@ enum SettingsPageId {
   agentLoop,
   shell,
   pluginInventory,
+  awbot,
   allFeatures,
   diagnostics,
   about,
@@ -633,6 +634,14 @@ final _pages = <SettingsPageMeta>[
     keywords: (l) => l.searchKwRemote,
     freq: Freq.medium,
     links: const ['remote'],
+  ),
+  SettingsPageMeta(
+    SettingsPageId.awbot,
+    title: (l) => l.awbotTitle,
+    group: _hosts,
+    keywords: (l) => l.searchKwAWBot,
+    freq: Freq.medium,
+    links: const ['awbot'],
   ),
   SettingsPageMeta(
     SettingsPageId.engineParams,

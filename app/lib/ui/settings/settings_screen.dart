@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../awbot/awbot_state.dart';
 import '../../desktop/platform.dart';
 import '../../desktop/ui/desktop_bits.dart';
 import '../../desktop/ui/desktop_layout_state.dart' show desktopFirstRunDoneProvider;
@@ -30,6 +31,7 @@ import '../../state/ui_mode_state.dart';
 import '../../state/update_state.dart';
 import '../account/account_page.dart';
 import '../account/account_widgets.dart';
+import '../awbot/awbot_page.dart';
 import '../chat/balance_widgets.dart' show formatMoney;
 import '../common/ask_ai.dart';
 import '../common/overview_card.dart';
@@ -118,6 +120,7 @@ class SettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final awbot = ref.watch(awbotProvider);
     final settings = ref.watch(settingsProvider);
     final desktop = isDesktop;
     final runtime = desktop ? null : ref.watch(localRuntimeProvider);
@@ -390,6 +393,13 @@ class SettingsScreen extends ConsumerWidget {
               spot: SettingsIndex.entry(SettingsPageId.remote),
               value: ssh == 0 ? null : Text(l10n.hubValueHosts(ssh)),
               onTap: () => _push(context, const RemoteScreen()),
+            ),
+            SettingsTile(
+              icon: AppIcons.phoneControl,
+              tint: SettingsHues.hosts,
+              spot: SettingsIndex.entry(SettingsPageId.awbot),
+              value: awbot.link.isOnline ? Text(l10n.awbotStatusOnline) : null,
+              onTap: () => _push(context, const AWBotPage()),
             ),
             SettingsTile(
               icon: AppIcons.configure,
