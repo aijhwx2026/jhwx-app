@@ -8,6 +8,7 @@ import '../../l10n/l10n.dart';
 import '../../awbot/awbot_state.dart';
 import '../common/brief_notice.dart';
 import '../shell/page_frame.dart';
+import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'awbot_scan_page.dart';
 
