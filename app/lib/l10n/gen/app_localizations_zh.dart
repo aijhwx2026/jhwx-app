@@ -4211,6 +4211,412 @@ class L10nZh extends L10n {
   String get androidShellErrorUnknown => '未能确认操作结果。先核实结果；已派发的命令不要自动重试。';
 
   @override
+  String get awbotTitle => 'AWBot 手机';
+
+  @override
+  String get awbotSubtitle => '平台派发指令到这台手机，由本机 Agent 执行。';
+
+  @override
+  String get awbotSectionLink => '平台连接';
+
+  @override
+  String get awbotSectionDevice => '这台手机';
+
+  @override
+  String get awbotSectionCommands => '最近指令';
+
+  @override
+  String get awbotStatusUnpaired => '未连接平台';
+
+  @override
+  String get awbotStatusStarting => '正在连接平台…';
+
+  @override
+  String get awbotStatusOnline => '已连接平台';
+
+  @override
+  String get awbotStatusRetrying => '正在重连平台…';
+
+  @override
+  String get awbotStatusStopped => '已暂停';
+
+  @override
+  String get awbotStatusOnlineHint => '平台派发的指令会交给本机 Agent 执行。';
+
+  @override
+  String get awbotStatusUnpairedHint => '在平台点「扫码配对」，用手机扫二维码即可，不需要登录。';
+
+  @override
+  String get awbotSiteAddress => '站点地址';
+
+  @override
+  String get awbotSiteHint => '更换站点会重新开始配对。';
+
+  @override
+  String get awbotSiteDialogTitle => '平台站点地址';
+
+  @override
+  String get awbotSiteDialogHint => 'https://awbot.example.com';
+
+  @override
+  String get awbotAccount => '平台账号';
+
+  @override
+  String get awbotNotSignedIn => '未登录';
+
+  @override
+  String get awbotPoints => '积分';
+
+  @override
+  String get awbotPairAction => '去配对';
+
+  @override
+  String get awbotAllowWake => '允许平台唤起本机 Agent';
+
+  @override
+  String get awbotAllowWakeHint => '关闭后，只有引擎已经在运行时才执行平台指令。';
+
+  @override
+  String get awbotModelSync => '平台模型';
+
+  @override
+  String get awbotModelSynced => '已同步到本机模型配置';
+
+  @override
+  String get awbotModelNotSynced => '尚未同步';
+
+  @override
+  String awbotModelSyncError(String message) {
+    return '同步失败：$message';
+  }
+
+  @override
+  String awbotRunning(String title) {
+    return '正在执行：$title';
+  }
+
+  @override
+  String awbotQueued(int count) {
+    return '$count 条在排队';
+  }
+
+  @override
+  String get awbotUnbind => '断开连接';
+
+  @override
+  String get awbotUnbindTitle => '断开与平台的连接？';
+
+  @override
+  String get awbotUnbindBody => '手机不再接收平台指令，平台同步过来的模型也会从本机模型配置里移除。';
+
+  @override
+  String get awbotUnbound => '已断开连接';
+
+  @override
+  String awbotUnbindFailed(String message) {
+    return '断开连接失败：$message';
+  }
+
+  @override
+  String get awbotCommandsEmpty => '还没有执行过平台指令。';
+
+  @override
+  String get awbotCodeTitle => '连接码';
+
+  @override
+  String get awbotCodeRequest => '生成连接码';
+
+  @override
+  String get awbotCodeHint => '在平台的「工作台 → Agent-Bot → AWBot 手机」里输入下面的连接码。';
+
+  @override
+  String get awbotCodeExpires => '10 分钟内有效';
+
+  @override
+  String get awbotCodeNew => '换一个连接码';
+
+  @override
+  String get awbotCodeWaiting => '等待平台确认…';
+
+  @override
+  String get awbotSignInFirst => '先登录平台账号，再生成连接码。';
+
+  @override
+  String get awbotUsername => '用户名';
+
+  @override
+  String get awbotPassword => '密码';
+
+  @override
+  String get awbotSignedInNotice => '已登录平台账号';
+
+  @override
+  String get awbotSignedOut => '已退出登录';
+
+  @override
+  String get awbotPaired => '这台手机已连接到平台';
+
+  @override
+  String get awbotEngineNotRunning => '本机引擎还没运行';
+
+  @override
+  String get awbotEngineLost => '本机引擎断开了，这一轮没有跑完。';
+
+  @override
+  String get awbotTurnFailed => '这一轮执行失败';
+
+  @override
+  String awbotNoticeTool(String name) {
+    return '调用工具 $name';
+  }
+
+  @override
+  String awbotNoticeApproval(String name) {
+    return '等待在手机上的确认：$name';
+  }
+
+  @override
+  String get awbotSessionTitle => 'AWBot 平台';
+
+  @override
+  String get awbotProviderName => 'AWBot 平台（自动同步）';
+
+  @override
+  String get awbotSiteMissing => '请先填写站点地址';
+
+  @override
+  String get awbotDirectMissing => '请先与电脑完成直连配对';
+
+  @override
+  String get awbotDirectPair => '扫码直连电脑';
+
+  @override
+  String get awbotDirectRepair => '扫码添加电脑';
+
+  @override
+  String get awbotDirectHint => '不依赖平台：扫电脑「手机 AWBot 与主机绑定」里的直连码即可配对';
+
+  @override
+  String get awbotDirectMultiHost => '已配对的电脑都留在列表里；指令与消息只属于当前主机，切换后各看各的';
+
+  @override
+  String get awbotDirectTitle => '直连电脑';
+
+  @override
+  String get awbotDirectSectionTitle => '配对电脑（同一网络即可，不需要平台）';
+
+  @override
+  String get awbotBadgePlatform => '平台';
+
+  @override
+  String get awbotBadgeComputer => '电脑';
+
+  @override
+  String get awbotBadgeReachable => '互通';
+
+  @override
+  String awbotOfferTitle(String site) {
+    return '这台电脑请求把你登录到 $site';
+  }
+
+  @override
+  String get awbotOfferHint => '用电脑备好的一次性票据完成平台登录，不需要账号密码。';
+
+  @override
+  String get awbotOfferAccept => '登录';
+
+  @override
+  String get awbotOfferIgnore => '忽略';
+
+  @override
+  String get awbotOfferExpired => '该登录请求已过期，请重新配对电脑。';
+
+  @override
+  String get awbotHostClaimSent => '已把本手机的平台绑定提供给电脑（待电脑确认）';
+
+  @override
+  String get awbotDirectHost => '电脑';
+
+  @override
+  String get awbotDirectSend => '发送';
+
+  @override
+  String get awbotDirectPlaceholder => '要交给电脑执行的指令';
+
+  @override
+  String get awbotDirectUnpair => '断开直连';
+
+  @override
+  String get awbotDirectUnpairTitle => '断开与这台电脑的直连？';
+
+  @override
+  String get awbotDirectUnpairBody => '断开后这台电脑的指令台账会被删除、当前连接会断开，之后需要重新扫码配对。';
+
+  @override
+  String get awbotDirectUnpaired => '已断开与这台电脑的直连';
+
+  @override
+  String awbotDirectUnpairFailed(String message) {
+    return '断开直连失败：$message';
+  }
+
+  @override
+  String get awbotDirectEmpty => '暂无消息。电脑发来的消息会显示在这里。';
+
+  @override
+  String get awbotDirectPaired => '直连已建立，可与电脑互发消息';
+
+  @override
+  String awbotMachineCode(String code) {
+    return '本机机器码 $code';
+  }
+
+  @override
+  String get awbotDirectReplyFailed => '本机引擎未运行，消息已收到但未执行';
+
+  @override
+  String get awbotPeerLinked => '消息经电脑的 DSH Remote 连接传输';
+
+  @override
+  String get awbotPeerConnecting => '正在接入电脑的 DSH Remote 连接…';
+
+  @override
+  String get awbotScanPair => '扫码配对';
+
+  @override
+  String get awbotScanPairHint => '用手机扫描平台或电脑上的二维码：电脑码把这台电脑的消息、任务与远程会话都连过来；平台码只连接平台。';
+
+  @override
+  String get awbotManualPair => '手动输入配对码';
+
+  @override
+  String get awbotPairCode => '配对码';
+
+  @override
+  String get awbotPairSubmit => '配对';
+
+  @override
+  String get awbotScanTitle => '扫码配对电脑';
+
+  @override
+  String get awbotScanHint => '对准电脑上的二维码：配对后这台电脑的消息、任务与远程会话都连到本机。平台的账号二维码也从这里扫。';
+
+  @override
+  String get awbotScanInvalid => '不是有效的配对二维码';
+
+  @override
+  String get awbotScanUnavailable => '相机不可用，可改用相册里的二维码截图';
+
+  @override
+  String get awbotScanPermission => '没有相机权限，请在系统设置里允许后重试';
+
+  @override
+  String get awbotScanPairing => '正在配对…';
+
+  @override
+  String get awbotScanGallery => '从相册选择二维码';
+
+  @override
+  String get awbotDesktopHost => '同时连接的 AWBotDSH 主机';
+
+  @override
+  String get awbotCommandsSent => '发给电脑的指令';
+
+  @override
+  String get awbotCommandSubmitted => '已提交';
+
+  @override
+  String get awbotCommandRunning => '执行中';
+
+  @override
+  String get awbotCommandBlocked => '等待手机确认';
+
+  @override
+  String get awbotApprovalTimeout => '等待手机确认超时，指令未执行';
+
+  @override
+  String get awbotInboundInterrupted => '上次执行中断，未重复执行';
+
+  @override
+  String get awbotSendToHost => '向主机发送指令';
+
+  @override
+  String get awbotSendToHostHint => '发给已配对的电脑执行';
+
+  @override
+  String get awbotSendHost => '发送到电脑';
+
+  @override
+  String get awbotSendHostEmpty => '还没有配对的电脑，请先扫码直连';
+
+  @override
+  String get awbotSendToHostPlaceholder => '要电脑做的事';
+
+  @override
+  String get awbotSendToHostRequired => '请先输入要发送的指令';
+
+  @override
+  String get awbotSendToHostSending => '发送中…';
+
+  @override
+  String get awbotCommandWaiting => '等待电脑确认';
+
+  @override
+  String awbotCommandTooLong(int count) {
+    return '指令最长 $count 字';
+  }
+
+  @override
+  String get awbotComputerOpen => '电脑工作区';
+
+  @override
+  String get awbotComputerOpenHint => '只读浏览电脑上的工作区、会话与文本记录，不会在电脑上执行任何操作。';
+
+  @override
+  String get awbotComputerWorkspaces => '电脑上的工作区';
+
+  @override
+  String get awbotComputerSessions => '最近对话';
+
+  @override
+  String get awbotComputerTranscript => '文本记录';
+
+  @override
+  String get awbotComputerReadOnlyHint => '只读镜像：内容是电脑那边的，电脑是唯一事实来源。';
+
+  @override
+  String get awbotComputerRefresh => '刷新';
+
+  @override
+  String get awbotComputerNoWorkspaces => '电脑上还没有工作区。';
+
+  @override
+  String get awbotComputerNoSessions => '这个工作区里还没有对话。';
+
+  @override
+  String get awbotComputerNoTranscript => '这条对话还没有文本记录。';
+
+  @override
+  String get awbotComputerReadFailed => '读取失败';
+
+  @override
+  String get awbotComputerRoleUser => '你';
+
+  @override
+  String get awbotComputerRoleAssistant => '助手';
+
+  @override
+  String awbotHostConversationTitle(String host) {
+    return '与 $host 的对话';
+  }
+
+  @override
+  String get awbotHostConversationEmpty => '还没有向这台电脑发送过指令';
+
+  @override
+  String get awbotHostConversationHint => '继续给这台电脑发指令';
+
+  @override
   String get androidBackgroundProtectionTitle => '增强保活';
 
   @override
@@ -27259,6 +27665,9 @@ class L10nZh extends L10n {
 
   @override
   String get searchKwAgentChannels => '自定义渠道,第三方渠道,第三方中转,中转站,聚合站,API Key,官方登录,OAuth,本地网关,切换渠道';
+
+  @override
+  String get searchKwAWBot => 'AWBot,手机接入,连接码,平台,配对,远程指令';
 
   @override
   String get selfUpdateTransport => '安装路线';

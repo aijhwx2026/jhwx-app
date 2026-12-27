@@ -4217,6 +4217,414 @@ class L10nJa extends L10n {
   String get androidShellErrorUnknown => '操作結果を確認できませんでした。先に結果を確認し、送信済みコマンドを自動で再試行しないでください。';
 
   @override
+  String get awbotTitle => 'AWBot スマホ';
+
+  @override
+  String get awbotSubtitle => 'プラットフォームがこのスマホに指示を送り、本体のエージェントが実行します。';
+
+  @override
+  String get awbotSectionLink => 'プラットフォーム接続';
+
+  @override
+  String get awbotSectionDevice => 'このスマホ';
+
+  @override
+  String get awbotSectionCommands => '最近の指示';
+
+  @override
+  String get awbotStatusUnpaired => '未接続';
+
+  @override
+  String get awbotStatusStarting => 'プラットフォームに接続中…';
+
+  @override
+  String get awbotStatusOnline => '接続済み';
+
+  @override
+  String get awbotStatusRetrying => '再接続中…';
+
+  @override
+  String get awbotStatusStopped => '一時停止中';
+
+  @override
+  String get awbotStatusOnlineHint => 'プラットフォームからの指示はこのスマホ本体のエージェントで実行されます。';
+
+  @override
+  String get awbotStatusUnpairedHint => 'プラットフォームでQRコードを表示させ、このスマホでスキャンするだけでペアリングできます。ログインは不要です。';
+
+  @override
+  String get awbotSiteAddress => 'サイトアドレス';
+
+  @override
+  String get awbotSiteHint => 'サイトを変更するとペアリングをやり直すことになります。';
+
+  @override
+  String get awbotSiteDialogTitle => 'プラットフォームのサイトアドレス';
+
+  @override
+  String get awbotSiteDialogHint => 'https://awbot.example.com';
+
+  @override
+  String get awbotAccount => 'アカウント';
+
+  @override
+  String get awbotNotSignedIn => '未ログイン';
+
+  @override
+  String get awbotPoints => 'ポイント';
+
+  @override
+  String get awbotPairAction => 'このスマホをペアリング';
+
+  @override
+  String get awbotAllowWake => 'プラットフォームによるエージェント起動を許可';
+
+  @override
+  String get awbotAllowWakeHint => 'オフにすると、エンジンがすでに起動しているときだけプラットフォームの指示を実行します。';
+
+  @override
+  String get awbotModelSync => 'プラットフォームのモデル';
+
+  @override
+  String get awbotModelSynced => 'このスマホのモデル設定に同期済み';
+
+  @override
+  String get awbotModelNotSynced => '未同期';
+
+  @override
+  String awbotModelSyncError(String message) {
+    return '同期に失敗：$message';
+  }
+
+  @override
+  String awbotRunning(String title) {
+    return '実行中：$title';
+  }
+
+  @override
+  String awbotQueued(int count) {
+    return '$count 件待機中';
+  }
+
+  @override
+  String get awbotUnbind => '接続を解除';
+
+  @override
+  String get awbotUnbindTitle => 'プラットフォームとの接続を解除しますか？';
+
+  @override
+  String get awbotUnbindBody => 'このスマホはプラットフォームの指示を受け取らなくなり、プラットフォームから同期されたモデルもこのスマホのモデル設定から削除されます。';
+
+  @override
+  String get awbotUnbound => '接続を解除しました';
+
+  @override
+  String awbotUnbindFailed(String message) {
+    return '接続解除に失敗：$message';
+  }
+
+  @override
+  String get awbotCommandsEmpty => 'まだプラットフォームの指示はありません。';
+
+  @override
+  String get awbotCodeTitle => '接続コード';
+
+  @override
+  String get awbotCodeRequest => '接続コードを発行';
+
+  @override
+  String get awbotCodeHint => 'プラットフォームの「ワークベンチ → Agent-Bot → AWBot スマホ」でこの接続コードを入力してください。';
+
+  @override
+  String get awbotCodeExpires => '10分間有効';
+
+  @override
+  String get awbotCodeNew => 'コードを発行し直す';
+
+  @override
+  String get awbotCodeWaiting => 'プラットフォームの確認を待っています…';
+
+  @override
+  String get awbotSignInFirst => 'まずプラットフォームにログインしてから、コードを発行してください。';
+
+  @override
+  String get awbotUsername => 'ユーザー名';
+
+  @override
+  String get awbotPassword => 'パスワード';
+
+  @override
+  String get awbotSignedInNotice => 'プラットフォームにログイン済み';
+
+  @override
+  String get awbotSignedOut => 'ログアウトしました';
+
+  @override
+  String get awbotPaired => 'このスマホはプラットフォームに接続されました';
+
+  @override
+  String get awbotEngineNotRunning => '本体のエンジンがまだ起動していません';
+
+  @override
+  String get awbotEngineLost => 'ターンが終わる前に本体のエンジンとの接続が切れました。';
+
+  @override
+  String get awbotTurnFailed => 'このターンの実行に失敗しました';
+
+  @override
+  String awbotNoticeTool(String name) {
+    return 'ツールを呼び出し：$name';
+  }
+
+  @override
+  String awbotNoticeApproval(String name) {
+    return 'このスマホでの承認を待っています：$name';
+  }
+
+  @override
+  String get awbotSessionTitle => 'AWBot';
+
+  @override
+  String get awbotProviderName => 'AWBot プラットフォーム（自動同期）';
+
+  @override
+  String get awbotSiteMissing => '先にサイトアドレスを入力してください';
+
+  @override
+  String get awbotDirectMissing => '先にパソコンとダイレクト接続をペアリングしてください';
+
+  @override
+  String get awbotDirectPair => 'スキャンしてパソコンと接続';
+
+  @override
+  String get awbotDirectRepair => 'スキャンしてパソコンを追加';
+
+  @override
+  String get awbotDirectHint => 'プラットフォーム不要：パソコンの「スマホ AWBot とホスト連携」にあるダイレクトコードをスキャンするだけでペアリングできます';
+
+  @override
+  String get awbotDirectMultiHost => 'ペアリング済みのパソコンはリストに残ります。このスマホの指示とメッセージが届くのは現在の1台だけです';
+
+  @override
+  String get awbotDirectTitle => 'ダイレクト接続';
+
+  @override
+  String get awbotDirectSectionTitle => 'パソコンとペアリング（同一ネットワークでOK、プラットフォーム不要）';
+
+  @override
+  String get awbotBadgePlatform => 'プラットフォーム';
+
+  @override
+  String get awbotBadgeComputer => 'パソコン';
+
+  @override
+  String get awbotBadgeReachable => '相互到達';
+
+  @override
+  String awbotOfferTitle(String site) {
+    return 'このパソコンが $site へのログインを依頼しています';
+  }
+
+  @override
+  String get awbotOfferHint => 'パソコンが用意したワンタイムコードでプラットフォームへのログインを完了します。アカウントとパスワードは不要です。';
+
+  @override
+  String get awbotOfferAccept => 'ログイン';
+
+  @override
+  String get awbotOfferIgnore => '無視';
+
+  @override
+  String get awbotOfferExpired => 'このログイン依頼は期限切れです。パソコンを再度ペアリングしてください。';
+
+  @override
+  String get awbotHostClaimSent => 'このスマホのプラットフォーム連携をパソコンに提示しました（パソコン側の確認待ち）';
+
+  @override
+  String get awbotDirectHost => 'パソコン';
+
+  @override
+  String get awbotDirectSend => '送信';
+
+  @override
+  String get awbotDirectPlaceholder => 'パソコンに実行させる指示';
+
+  @override
+  String get awbotDirectUnpair => 'ダイレクト接続を解除';
+
+  @override
+  String get awbotDirectUnpairTitle => 'このパソコンとのダイレクト接続を解除しますか？';
+
+  @override
+  String get awbotDirectUnpairBody => '解除するとこのパソコンの指示履歴が削除され、現在の接続も終わります。再度ペアリングするにはコードをスキャンし直してください。';
+
+  @override
+  String get awbotDirectUnpaired => 'このパソコンとのダイレクト接続を解除しました';
+
+  @override
+  String awbotDirectUnpairFailed(String message) {
+    return 'ダイレクト接続の解除に失敗：$message';
+  }
+
+  @override
+  String get awbotDirectEmpty => 'まだメッセージはありません。パソコンからのメッセージがここに表示されます。';
+
+  @override
+  String get awbotDirectPaired => 'ダイレクト接続が確立し、メッセージは双方向でやり取りできます';
+
+  @override
+  String awbotMachineCode(String code) {
+    return 'このスマホの機械コード $code';
+  }
+
+  @override
+  String get awbotDirectReplyFailed => 'ローカルエンジンが起動していないため、メッセージは届きましたが実行されませんでした';
+
+  @override
+  String get awbotPeerLinked => 'メッセージはパソコンのDSH Remote接続を経由して届きます';
+
+  @override
+  String get awbotPeerConnecting => 'パソコンのDSH Remote接続に参加しています…';
+
+  @override
+  String get awbotScanPair => 'スキャンしてペアリング';
+
+  @override
+  String get awbotScanPairHint =>
+      'プラットフォームまたはパソコンのQRコードをスキャンしてください。パソコンのコードはそのパソコンのメッセージ・タスク・リモートセッションをこのスマホに届け、プラットフォームのコードはプラットフォームだけを接続します。';
+
+  @override
+  String get awbotManualPair => 'ペアリングコードを手入力';
+
+  @override
+  String get awbotPairCode => 'ペアリングコード';
+
+  @override
+  String get awbotPairSubmit => 'ペアリング';
+
+  @override
+  String get awbotScanTitle => 'スキャンしてパソコンとペアリング';
+
+  @override
+  String get awbotScanHint =>
+      'カメラをパソコンのQRコードに向けると、ペアリング後、そのパソコンのメッセージ・タスク・リモートセッションがこのスマホに届きます。プラットフォームのアカウントQRコードもここからスキャンできます。';
+
+  @override
+  String get awbotScanInvalid => '有効なペアリングコードではありません';
+
+  @override
+  String get awbotScanUnavailable => 'カメラを利用できません。代わりにギャラリーのQRコード画像を選択してください';
+
+  @override
+  String get awbotScanPermission => 'カメラの権限がありません。システム設定で許可してから再試行してください';
+
+  @override
+  String get awbotScanPairing => 'ペアリング中…';
+
+  @override
+  String get awbotScanGallery => 'ギャラリーからQRコード画像を選択';
+
+  @override
+  String get awbotDesktopHost => '同時にペアリングしたAWBotDSHパソコン';
+
+  @override
+  String get awbotCommandsSent => 'パソコンに送信した指示';
+
+  @override
+  String get awbotCommandSubmitted => '送信済み';
+
+  @override
+  String get awbotCommandRunning => '実行中';
+
+  @override
+  String get awbotCommandBlocked => 'このスマホでの承認待ち';
+
+  @override
+  String get awbotApprovalTimeout => 'このスマホでの承認待ちがタイムアウトし、指示は実行されませんでした';
+
+  @override
+  String get awbotInboundInterrupted => '前回の実行は中断され、再実行されませんでした';
+
+  @override
+  String get awbotSendToHost => 'パソコンに指示を送信';
+
+  @override
+  String get awbotSendToHostHint => 'ペアリング済みのパソコンに送って実行させます';
+
+  @override
+  String get awbotSendHost => 'パソコンに送信';
+
+  @override
+  String get awbotSendHostEmpty => 'ペアリング済みのパソコンがありません。先にダイレクトコードをスキャンしてください';
+
+  @override
+  String get awbotSendToHostPlaceholder => 'パソコンにやらせること';
+
+  @override
+  String get awbotSendToHostRequired => '先に指示を入力してください';
+
+  @override
+  String get awbotSendToHostSending => '送信中…';
+
+  @override
+  String get awbotCommandWaiting => 'パソコン側の確認を待っています';
+
+  @override
+  String awbotCommandTooLong(int count) {
+    return '指示は最大 $count 文字です';
+  }
+
+  @override
+  String get awbotComputerOpen => 'パソコンのワークスペース';
+
+  @override
+  String get awbotComputerOpenHint => 'パソコンのワークスペース、セッション、テキスト記録を読み取り専用で閲覧できます。ここからパソコン上で何かが実行されることはありません。';
+
+  @override
+  String get awbotComputerWorkspaces => 'パソコン上のワークスペース';
+
+  @override
+  String get awbotComputerSessions => '最近のセッション';
+
+  @override
+  String get awbotComputerTranscript => 'テキスト記録';
+
+  @override
+  String get awbotComputerReadOnlyHint => '読み取り専用のミラーです。内容そのものはパソコンにあり、パソコンが唯一の信頼できる情報源です。';
+
+  @override
+  String get awbotComputerRefresh => '更新';
+
+  @override
+  String get awbotComputerNoWorkspaces => 'パソコンにはまだワークスペースがありません。';
+
+  @override
+  String get awbotComputerNoSessions => 'このワークスペースにはまだセッションがありません。';
+
+  @override
+  String get awbotComputerNoTranscript => 'このセッションにはまだテキスト記録がありません。';
+
+  @override
+  String get awbotComputerReadFailed => '読み取れませんでした';
+
+  @override
+  String get awbotComputerRoleUser => 'あなた';
+
+  @override
+  String get awbotComputerRoleAssistant => 'アシスタント';
+
+  @override
+  String awbotHostConversationTitle(String host) {
+    return '$host との対話';
+  }
+
+  @override
+  String get awbotHostConversationEmpty => 'このパソコンに送信した指示はまだありません';
+
+  @override
+  String get awbotHostConversationHint => 'このパソコンにもう一度指示を送る';
+
+  @override
   String get androidBackgroundProtectionTitle => 'バックグラウンド保護の強化';
 
   @override
@@ -27345,6 +27753,9 @@ class L10nJa extends L10n {
 
   @override
   String get searchKwAgentChannels => 'カスタムチャンネル,サードパーティチャンネル,リレー,APIキー,公式ログイン,OAuth,ローカルゲートウェイ,チャンネル切替';
+
+  @override
+  String get searchKwAWBot => 'AWBot,スマホ接続,接続コード,プラットフォーム,ペアリング,リモート指示';
 
   @override
   String get selfUpdateTransport => 'インストール経路';

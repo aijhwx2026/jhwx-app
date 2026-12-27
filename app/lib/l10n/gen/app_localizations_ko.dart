@@ -4224,6 +4224,414 @@ class L10nKo extends L10n {
   String get androidShellErrorUnknown => '작업 결과를 확인하지 못했어요. 먼저 결과를 확인하세요. 이미 전송된 명령은 자동으로 재시도하지 마세요.';
 
   @override
+  String get awbotTitle => 'AWBot 휴대폰';
+
+  @override
+  String get awbotSubtitle => '플랫폼이 이 휴대폰으로 지시를 보내면 기기 내부의 에이전트가 실행합니다.';
+
+  @override
+  String get awbotSectionLink => '플랫폼 연결';
+
+  @override
+  String get awbotSectionDevice => '이 휴대폰';
+
+  @override
+  String get awbotSectionCommands => '최근 명령';
+
+  @override
+  String get awbotStatusUnpaired => '연결되지 않음';
+
+  @override
+  String get awbotStatusStarting => '플랫폼에 연결하는 중…';
+
+  @override
+  String get awbotStatusOnline => '연결됨';
+
+  @override
+  String get awbotStatusRetrying => '다시 연결하는 중…';
+
+  @override
+  String get awbotStatusStopped => '일시 중지';
+
+  @override
+  String get awbotStatusOnlineHint => '플랫폼에서 보낸 지시는 이 휴대폰의 에이전트로 실행됩니다.';
+
+  @override
+  String get awbotStatusUnpairedHint => '플랫폼의 QR 코드를 이 휴대폰으로 스캔하면 페어링 끝. 로그인은 필요 없습니다.';
+
+  @override
+  String get awbotSiteAddress => '사이트 주소';
+
+  @override
+  String get awbotSiteHint => '사이트를 바꾸면 페어링을 처음부터 다시 해야 합니다.';
+
+  @override
+  String get awbotSiteDialogTitle => '플랫폼 사이트 주소';
+
+  @override
+  String get awbotSiteDialogHint => 'https://awbot.example.com';
+
+  @override
+  String get awbotAccount => '계정';
+
+  @override
+  String get awbotNotSignedIn => '로그인되지 않음';
+
+  @override
+  String get awbotPoints => '포인트';
+
+  @override
+  String get awbotPairAction => '이 휴대폰 페어링';
+
+  @override
+  String get awbotAllowWake => '플랫폼이 에이전트를 시작하도록 허용';
+
+  @override
+  String get awbotAllowWakeHint => '끄면 엔진이 이미 실행 중일 때만 플랫폼 명령을 처리합니다.';
+
+  @override
+  String get awbotModelSync => '플랫폼 모델';
+
+  @override
+  String get awbotModelSynced => '이 휴대폰의 모델 설정에 동기화됨';
+
+  @override
+  String get awbotModelNotSynced => '동기화되지 않음';
+
+  @override
+  String awbotModelSyncError(String message) {
+    return '동기화 실패: $message';
+  }
+
+  @override
+  String awbotRunning(String title) {
+    return '실행 중: $title';
+  }
+
+  @override
+  String awbotQueued(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count개 대기 중');
+    return '$_temp0';
+  }
+
+  @override
+  String get awbotUnbind => '연결 해제';
+
+  @override
+  String get awbotUnbindTitle => '플랫폼 연결을 해제할까요?';
+
+  @override
+  String get awbotUnbindBody => '이 휴대폰은 플랫폼 지시를 받지 않으며, 동기화된 모델도 휴대폰 설정에서 제거됩니다.';
+
+  @override
+  String get awbotUnbound => '연결 해제됨';
+
+  @override
+  String awbotUnbindFailed(String message) {
+    return '연결 해제 실패: $message';
+  }
+
+  @override
+  String get awbotCommandsEmpty => '아직 플랫폼 명령이 없습니다.';
+
+  @override
+  String get awbotCodeTitle => '연결 코드';
+
+  @override
+  String get awbotCodeRequest => '코드 발급';
+
+  @override
+  String get awbotCodeHint => '플랫폼의 \'작업대 → Agent-Bot → AWBot 휴대폰\'에서 이 코드를 입력하세요.';
+
+  @override
+  String get awbotCodeExpires => '10분간 유효';
+
+  @override
+  String get awbotCodeNew => '새 코드';
+
+  @override
+  String get awbotCodeWaiting => '플랫폼 대기 중…';
+
+  @override
+  String get awbotSignInFirst => '먼저 플랫폼에 로그인한 뒤 코드를 발급하세요.';
+
+  @override
+  String get awbotUsername => '사용자 이름';
+
+  @override
+  String get awbotPassword => '비밀번호';
+
+  @override
+  String get awbotSignedInNotice => '플랫폼 로그인됨';
+
+  @override
+  String get awbotSignedOut => '로그아웃됨';
+
+  @override
+  String get awbotPaired => '이 휴대폰이 플랫폼에 연결되었습니다';
+
+  @override
+  String get awbotEngineNotRunning => '기기 엔진이 아직 실행되지 않았습니다';
+
+  @override
+  String get awbotEngineLost => '턴이 끝나기 전에 기기 엔진과의 연결이 끊어졌습니다.';
+
+  @override
+  String get awbotTurnFailed => '턴 실행 실패';
+
+  @override
+  String awbotNoticeTool(String name) {
+    return '도구 호출: $name';
+  }
+
+  @override
+  String awbotNoticeApproval(String name) {
+    return '휴대폰에서 승인 대기 중: $name';
+  }
+
+  @override
+  String get awbotSessionTitle => 'AWBot';
+
+  @override
+  String get awbotProviderName => 'AWBot 플랫폼(자동 동기화)';
+
+  @override
+  String get awbotSiteMissing => '먼저 사이트 주소를 입력하세요';
+
+  @override
+  String get awbotDirectMissing => '먼저 컴퓨터와 직접 연결을 페어링하세요';
+
+  @override
+  String get awbotDirectPair => '스캔으로 컴퓨터 연결';
+
+  @override
+  String get awbotDirectRepair => '스캔으로 컴퓨터 추가';
+
+  @override
+  String get awbotDirectHint => '플랫폼 없이: 컴퓨터의 휴대폰 바인딩 카드에 있는 직접 연결 코드를 스캔하세요';
+
+  @override
+  String get awbotDirectMultiHost => '페어링한 컴퓨터는 목록에 남고, 이 휴대폰의 명령과 메시지는 현재 컴퓨터에만 전달됩니다';
+
+  @override
+  String get awbotDirectTitle => '직접 연결';
+
+  @override
+  String get awbotDirectSectionTitle => '컴퓨터와 페어링(같은 네트워크, 플랫폼 불필요)';
+
+  @override
+  String get awbotBadgePlatform => '플랫폼';
+
+  @override
+  String get awbotBadgeComputer => '컴퓨터';
+
+  @override
+  String get awbotBadgeReachable => '상호 도달';
+
+  @override
+  String awbotOfferTitle(String site) {
+    return '이 컴퓨터가 $site 로그인을 요청합니다';
+  }
+
+  @override
+  String get awbotOfferHint => '컴퓨터가 준비한 일회용 코드로 플랫폼 로그인을 마칩니다. 비밀번호는 필요 없습니다.';
+
+  @override
+  String get awbotOfferAccept => '로그인';
+
+  @override
+  String get awbotOfferIgnore => '무시';
+
+  @override
+  String get awbotOfferExpired => '이 로그인 요청이 만료되었습니다. 컴퓨터를 다시 페어링하세요.';
+
+  @override
+  String get awbotHostClaimSent => '이 휴대폰의 플랫폼 연결 정보를 컴퓨터에게 제시했습니다(컴퓨터 확인 대기 중)';
+
+  @override
+  String get awbotDirectHost => '컴퓨터';
+
+  @override
+  String get awbotDirectSend => '보내기';
+
+  @override
+  String get awbotDirectPlaceholder => '컴퓨터가 실행할 지시';
+
+  @override
+  String get awbotDirectUnpair => '직접 연결 해제';
+
+  @override
+  String get awbotDirectUnpairTitle => '이 컴퓨터와의 직접 연결을 해제할까요?';
+
+  @override
+  String get awbotDirectUnpairBody => '해제하면 이 컴퓨터의 명령 기록이 삭제되고 연결이 끝납니다. 다시 스캔해야 페어링됩니다.';
+
+  @override
+  String get awbotDirectUnpaired => '이 컴퓨터와의 직접 연결을 해제했습니다';
+
+  @override
+  String awbotDirectUnpairFailed(String message) {
+    return '연결 해제 실패: $message';
+  }
+
+  @override
+  String get awbotDirectEmpty => '아직 메시지가 없습니다. 컴퓨터에서 온 메시지가 여기에 표시됩니다.';
+
+  @override
+  String get awbotDirectPaired => '직접 연결이 성립되었습니다. 메시지는 양방향으로 오갑니다';
+
+  @override
+  String awbotMachineCode(String code) {
+    return '이 휴대폰의 기기 코드 $code';
+  }
+
+  @override
+  String get awbotDirectReplyFailed => '로컬 엔진이 실행 중이 아니라 메시지는 도착했지만 실행되지 않았습니다';
+
+  @override
+  String get awbotPeerLinked => '메시지는 컴퓨터의 DSH Remote 연결을 통해 전송됩니다';
+
+  @override
+  String get awbotPeerConnecting => '컴퓨터의 DSH Remote 연결에 참여하는 중…';
+
+  @override
+  String get awbotScanPair => '스캔으로 페어링';
+
+  @override
+  String get awbotScanPairHint =>
+      '플랫폼이나 컴퓨터의 QR 코드를 스캔하세요. 컴퓨터 코드는 그 컴퓨터의 메시지·작업·원격 세션을 이 휴대폰으로 가져오고, 플랫폼 코드는 플랫폼만 연결합니다.';
+
+  @override
+  String get awbotManualPair => '페어링 코드 직접 입력';
+
+  @override
+  String get awbotPairCode => '페어링 코드';
+
+  @override
+  String get awbotPairSubmit => '페어링';
+
+  @override
+  String get awbotScanTitle => '컴퓨터와 페어링하기';
+
+  @override
+  String get awbotScanHint => '카메라를 컴퓨터의 QR 코드에 대세요. 페어링되면 그 컴퓨터의 메시지·작업·원격 세션이 이 휴대폰에 도착합니다. 플랫폼 코드도 여기서 스캔할 수 있습니다.';
+
+  @override
+  String get awbotScanInvalid => '유효한 페어링 코드가 아닙니다';
+
+  @override
+  String get awbotScanUnavailable => '카메라를 사용할 수 없습니다. 갤러리에서 QR 이미지로 선택하세요';
+
+  @override
+  String get awbotScanPermission => '카메라 권한이 없습니다. 시스템 설정에서 허용한 뒤 다시 시도하세요';
+
+  @override
+  String get awbotScanPairing => '페어링 중…';
+
+  @override
+  String get awbotScanGallery => '갤러리에서 QR 이미지 선택';
+
+  @override
+  String get awbotDesktopHost => '함께 페어링된 AWBotDSH 컴퓨터';
+
+  @override
+  String get awbotCommandsSent => '컴퓨터로 보낸 지시';
+
+  @override
+  String get awbotCommandSubmitted => '전송됨';
+
+  @override
+  String get awbotCommandRunning => '실행 중';
+
+  @override
+  String get awbotCommandBlocked => '휴대폰 승인 대기';
+
+  @override
+  String get awbotApprovalTimeout => '휴대폰 승인 대기 시간이 초과되어 명령이 실행되지 않았습니다';
+
+  @override
+  String get awbotInboundInterrupted => '이전 실행이 중단되었고 다시 실행되지 않았습니다';
+
+  @override
+  String get awbotSendToHost => '컴퓨터로 지시 보내기';
+
+  @override
+  String get awbotSendToHostHint => '페어링된 컴퓨터로 보내 실행하기';
+
+  @override
+  String get awbotSendHost => '컴퓨터로 보내기';
+
+  @override
+  String get awbotSendHostEmpty => '아직 페어링된 컴퓨터가 없습니다. 먼저 직접 연결 코드를 스캔하세요';
+
+  @override
+  String get awbotSendToHostPlaceholder => '컴퓨터가 할 일';
+
+  @override
+  String get awbotSendToHostRequired => '먼저 지시를 입력하세요';
+
+  @override
+  String get awbotSendToHostSending => '보내는 중…';
+
+  @override
+  String get awbotCommandWaiting => '컴퓨터에서 확인 대기 중';
+
+  @override
+  String awbotCommandTooLong(int count) {
+    return '지시는 최대 $count자입니다';
+  }
+
+  @override
+  String get awbotComputerOpen => '컴퓨터 작업 공간';
+
+  @override
+  String get awbotComputerOpenHint => '컴퓨터의 작업 공간, 세션, 텍스트 기록을 읽기 전용으로 살펴봅니다. 여기서 컴퓨터에 아무것도 실행되지 않습니다.';
+
+  @override
+  String get awbotComputerWorkspaces => '컴퓨터의 작업 공간';
+
+  @override
+  String get awbotComputerSessions => '최근 세션';
+
+  @override
+  String get awbotComputerTranscript => '텍스트 기록';
+
+  @override
+  String get awbotComputerReadOnlyHint => '읽기 전용 미러입니다. 내용은 컴퓨터에 있으며 컴퓨터만이 유일한 진실한 출처입니다.';
+
+  @override
+  String get awbotComputerRefresh => '새로 고침';
+
+  @override
+  String get awbotComputerNoWorkspaces => '컴퓨터에 아직 작업 공간이 없습니다.';
+
+  @override
+  String get awbotComputerNoSessions => '이 작업 공간에 아직 세션이 없습니다.';
+
+  @override
+  String get awbotComputerNoTranscript => '이 세션에는 아직 텍스트 기록이 없습니다.';
+
+  @override
+  String get awbotComputerReadFailed => '읽어오지 못했습니다';
+
+  @override
+  String get awbotComputerRoleUser => '나';
+
+  @override
+  String get awbotComputerRoleAssistant => '어시스턴트';
+
+  @override
+  String awbotHostConversationTitle(String host) {
+    return '$host와의 대화';
+  }
+
+  @override
+  String get awbotHostConversationEmpty => '아직 이 컴퓨터로 보낸 지시가 없습니다';
+
+  @override
+  String get awbotHostConversationHint => '이 컴퓨터에 지시를 더 보내기';
+
+  @override
   String get androidBackgroundProtectionTitle => '강화 백그라운드 보호';
 
   @override
@@ -27394,6 +27802,9 @@ class L10nKo extends L10n {
 
   @override
   String get searchKwAgentChannels => '사용자 지정 채널,서드파티 채널,릴레이,집계 서비스,API 키,공식 로그인,OAuth,로컬 게이트웨이,채널 전환';
+
+  @override
+  String get searchKwAWBot => 'AWBot,휴대폰 연결,연결 코드,플랫폼,페어링,원격 지시';
 
   @override
   String get selfUpdateTransport => '설치 경로';

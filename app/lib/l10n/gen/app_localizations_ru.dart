@@ -4523,6 +4523,429 @@ class L10nRu extends L10n {
       'Не удалось подтвердить результат. Сначала проверьте его — не повторяйте отправленную команду автоматически.';
 
   @override
+  String get awbotTitle => 'Смартфон AWBot';
+
+  @override
+  String get awbotSubtitle => 'Платформа отправляет задания на этот телефон, а агент на устройстве их выполняет.';
+
+  @override
+  String get awbotSectionLink => 'Связь с платформой';
+
+  @override
+  String get awbotSectionDevice => 'Этот телефон';
+
+  @override
+  String get awbotSectionCommands => 'Недавние команды';
+
+  @override
+  String get awbotStatusUnpaired => 'Не подключено';
+
+  @override
+  String get awbotStatusStarting => 'Подключение к платформе…';
+
+  @override
+  String get awbotStatusOnline => 'Подключено';
+
+  @override
+  String get awbotStatusRetrying => 'Повторное подключение…';
+
+  @override
+  String get awbotStatusStopped => 'Приостановлено';
+
+  @override
+  String get awbotStatusOnlineHint => 'Задания платформы выполняются агентом на этом телефоне.';
+
+  @override
+  String get awbotStatusUnpairedHint =>
+      'Нажмите «Сопряжение сканированием», откройте QR-код на платформе и отсканируйте его — вход в аккаунт не требуется.';
+
+  @override
+  String get awbotSiteAddress => 'Адрес сайта';
+
+  @override
+  String get awbotSiteHint => 'Смена сайта начинает сопряжение заново.';
+
+  @override
+  String get awbotSiteDialogTitle => 'Адрес сайта платформы';
+
+  @override
+  String get awbotSiteDialogHint => 'https://awbot.example.com';
+
+  @override
+  String get awbotAccount => 'Аккаунт';
+
+  @override
+  String get awbotNotSignedIn => 'Вход не выполнен';
+
+  @override
+  String get awbotPoints => 'Баллы';
+
+  @override
+  String get awbotPairAction => 'Сопряжение телефона';
+
+  @override
+  String get awbotAllowWake => 'Разрешить платформе запускать агента';
+
+  @override
+  String get awbotAllowWakeHint => 'Если выключено, команды выполняются только при уже запущенном движке.';
+
+  @override
+  String get awbotModelSync => 'Модель платформы';
+
+  @override
+  String get awbotModelSynced => 'Синхронизировано с моделями этого телефона';
+
+  @override
+  String get awbotModelNotSynced => 'Ещё не синхронизировано';
+
+  @override
+  String awbotModelSyncError(String message) {
+    return 'Ошибка синхронизации: $message';
+  }
+
+  @override
+  String awbotRunning(String title) {
+    return 'Выполняется: $title';
+  }
+
+  @override
+  String awbotQueued(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count задание в очереди',
+      many: '$count заданий в очереди',
+      few: '$count задания в очереди',
+      one: '$count задание в очереди',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get awbotUnbind => 'Отключить';
+
+  @override
+  String get awbotUnbindTitle => 'Отключиться от платформы?';
+
+  @override
+  String get awbotUnbindBody =>
+      'Телефон перестанет получать задания платформы, а синхронизированная модель будет удалена из его настроек.';
+
+  @override
+  String get awbotUnbound => 'Отключено';
+
+  @override
+  String awbotUnbindFailed(String message) {
+    return 'Не удалось отключиться: $message';
+  }
+
+  @override
+  String get awbotCommandsEmpty => 'Команд от платформы пока не было.';
+
+  @override
+  String get awbotCodeTitle => 'Код сопряжения';
+
+  @override
+  String get awbotCodeRequest => 'Получить код';
+
+  @override
+  String get awbotCodeHint => 'Введите этот код на платформе в разделе «Верстак → Agent-Bot → Смартфон AWBot».';
+
+  @override
+  String get awbotCodeExpires => 'Действителен 10 минут';
+
+  @override
+  String get awbotCodeNew => 'Новый код';
+
+  @override
+  String get awbotCodeWaiting => 'Ожидание платформы…';
+
+  @override
+  String get awbotSignInFirst => 'Сначала войдите в платформу, затем получите код.';
+
+  @override
+  String get awbotUsername => 'Имя пользователя';
+
+  @override
+  String get awbotPassword => 'Пароль';
+
+  @override
+  String get awbotSignedInNotice => 'Вы вошли в платформу';
+
+  @override
+  String get awbotSignedOut => 'Вы вышли';
+
+  @override
+  String get awbotPaired => 'Телефон подключён к платформе';
+
+  @override
+  String get awbotEngineNotRunning => 'Локальный движок ещё не запущен';
+
+  @override
+  String get awbotEngineLost => 'Локальный движок отключился до завершения хода.';
+
+  @override
+  String get awbotTurnFailed => 'Ход выполнен с ошибкой';
+
+  @override
+  String awbotNoticeTool(String name) {
+    return 'Инструмент: $name';
+  }
+
+  @override
+  String awbotNoticeApproval(String name) {
+    return 'Ожидание подтверждения на телефоне: $name';
+  }
+
+  @override
+  String get awbotSessionTitle => 'AWBot';
+
+  @override
+  String get awbotProviderName => 'Платформа AWBot (автосинхронизация)';
+
+  @override
+  String get awbotSiteMissing => 'Сначала укажите адрес сайта платформы';
+
+  @override
+  String get awbotDirectMissing => 'Сначала выполните прямое сопряжение с компьютером';
+
+  @override
+  String get awbotDirectPair => 'Отсканируйте для связи с компьютером';
+
+  @override
+  String get awbotDirectRepair => 'Отсканируйте, чтобы добавить компьютер';
+
+  @override
+  String get awbotDirectHint => 'Без платформы: отсканируйте прямой код в карточке привязки телефона на компьютере';
+
+  @override
+  String get awbotDirectMultiHost =>
+      'Сопряжённые компьютеры остаются в списке; команды и сообщения телефона получает только текущий';
+
+  @override
+  String get awbotDirectTitle => 'Прямое подключение';
+
+  @override
+  String get awbotDirectSectionTitle => 'Сопряжение с компьютером (та же сеть, платформа не нужна)';
+
+  @override
+  String get awbotBadgePlatform => 'Платформа';
+
+  @override
+  String get awbotBadgeComputer => 'Компьютер';
+
+  @override
+  String get awbotBadgeReachable => 'Взаимная доступность';
+
+  @override
+  String awbotOfferTitle(String site) {
+    return 'Этот компьютер просит вас войти на $site';
+  }
+
+  @override
+  String get awbotOfferHint =>
+      'Вход на платформу выполняется одноразовым кодом, подготовленным компьютером; пароль не нужен.';
+
+  @override
+  String get awbotOfferAccept => 'Войти';
+
+  @override
+  String get awbotOfferIgnore => 'Игнорировать';
+
+  @override
+  String get awbotOfferExpired => 'Срок этого запроса на вход истёк; спрягите компьютер заново.';
+
+  @override
+  String get awbotHostClaimSent => 'Привязка телефона к платформе предложена компьютеру (ожидается его подтверждение)';
+
+  @override
+  String get awbotDirectHost => 'Компьютер';
+
+  @override
+  String get awbotDirectSend => 'Отправить';
+
+  @override
+  String get awbotDirectPlaceholder => 'Команда для выполнения на компьютере';
+
+  @override
+  String get awbotDirectUnpair => 'Отключить прямое соединение';
+
+  @override
+  String get awbotDirectUnpairTitle => 'Отключиться от этого компьютера?';
+
+  @override
+  String get awbotDirectUnpairBody =>
+      'История команд этого компьютера будет удалена, текущее соединение закрыто; для повторного сопряжения снова отсканируйте код.';
+
+  @override
+  String get awbotDirectUnpaired => 'Отключено от этого компьютера';
+
+  @override
+  String awbotDirectUnpairFailed(String message) {
+    return 'Не удалось отключиться: $message';
+  }
+
+  @override
+  String get awbotDirectEmpty => 'Сообщений пока нет. Сообщения от компьютера появятся здесь.';
+
+  @override
+  String get awbotDirectPaired => 'Прямое соединение установлено; сообщения идут в обе стороны';
+
+  @override
+  String awbotMachineCode(String code) {
+    return 'Машинный код этого телефона: $code';
+  }
+
+  @override
+  String get awbotDirectReplyFailed => 'Локальный движок не запущен: сообщение доставлено, но не выполнено';
+
+  @override
+  String get awbotPeerLinked => 'Сообщения идут через соединение DSH Remote компьютера';
+
+  @override
+  String get awbotPeerConnecting => 'Подключение к соединению DSH Remote компьютера…';
+
+  @override
+  String get awbotScanPair => 'Сопряжение сканированием';
+
+  @override
+  String get awbotScanPairHint =>
+      'Отсканируйте QR-код на платформе или на компьютере: код компьютера принесёт на телефон его сообщения, задачи и удалённые сессии; код платформы подключит только платформу.';
+
+  @override
+  String get awbotManualPair => 'Ввести код сопряжения вручную';
+
+  @override
+  String get awbotPairCode => 'Код сопряжения';
+
+  @override
+  String get awbotPairSubmit => 'Сопряжение';
+
+  @override
+  String get awbotScanTitle => 'Сканирование для сопряжения с компьютером';
+
+  @override
+  String get awbotScanHint =>
+      'Наведите камеру на QR-код компьютера: после сопряжения его сообщения, задачи и удалённые сессии придут на телефон. Коды платформы тоже сканируются здесь.';
+
+  @override
+  String get awbotScanInvalid => 'Это недействительный код сопряжения';
+
+  @override
+  String get awbotScanUnavailable => 'Камера недоступна; выберите снимок из галереи';
+
+  @override
+  String get awbotScanPermission => 'Нет разрешения на камеру; разрешите его в системных настройках и повторите';
+
+  @override
+  String get awbotScanPairing => 'Сопряжение…';
+
+  @override
+  String get awbotScanGallery => 'Выбрать изображение QR из галереи';
+
+  @override
+  String get awbotDesktopHost => 'Компьютер AWBotDSH, сопряжённый вместе с платформой';
+
+  @override
+  String get awbotCommandsSent => 'Команды, отправленные на компьютер';
+
+  @override
+  String get awbotCommandSubmitted => 'Отправлено';
+
+  @override
+  String get awbotCommandRunning => 'Выполняется';
+
+  @override
+  String get awbotCommandBlocked => 'Ожидает подтверждения на телефоне';
+
+  @override
+  String get awbotApprovalTimeout => 'Превышено время ожидания подтверждения на телефоне; команда не выполнена';
+
+  @override
+  String get awbotInboundInterrupted => 'Предыдущее выполнение было прервано; повторно оно не запускалось';
+
+  @override
+  String get awbotSendToHost => 'Отправить команду на компьютер';
+
+  @override
+  String get awbotSendToHostHint => 'Отправить на сопряжённый компьютер для выполнения';
+
+  @override
+  String get awbotSendHost => 'На компьютер';
+
+  @override
+  String get awbotSendHostEmpty => 'Нет сопряжённого компьютера; сначала отсканируйте прямой код';
+
+  @override
+  String get awbotSendToHostPlaceholder => 'Что должен сделать компьютер';
+
+  @override
+  String get awbotSendToHostRequired => 'Сначала введите команду';
+
+  @override
+  String get awbotSendToHostSending => 'Отправка…';
+
+  @override
+  String get awbotCommandWaiting => 'Ожидание подтверждения на компьютере';
+
+  @override
+  String awbotCommandTooLong(int count) {
+    return 'Команда не длиннее $count символов';
+  }
+
+  @override
+  String get awbotComputerOpen => 'Рабочие области компьютера';
+
+  @override
+  String get awbotComputerOpenHint =>
+      'Просмотр только для чтения рабочих областей, сессий и текстовых записей компьютера; ничего на компьютере отсюда не запускается.';
+
+  @override
+  String get awbotComputerWorkspaces => 'Рабочие области на компьютере';
+
+  @override
+  String get awbotComputerSessions => 'Недавние сессии';
+
+  @override
+  String get awbotComputerTranscript => 'Текстовая запись';
+
+  @override
+  String get awbotComputerReadOnlyHint =>
+      'Зеркало только для чтения: содержимое хранится на компьютере, и он остаётся единственным источником истины.';
+
+  @override
+  String get awbotComputerRefresh => 'Обновить';
+
+  @override
+  String get awbotComputerNoWorkspaces => 'На компьютере пока нет рабочих областей.';
+
+  @override
+  String get awbotComputerNoSessions => 'В этой рабочей области пока нет сессий.';
+
+  @override
+  String get awbotComputerNoTranscript => 'У этой сессии пока нет текстовой записи.';
+
+  @override
+  String get awbotComputerReadFailed => 'Не удалось прочитать';
+
+  @override
+  String get awbotComputerRoleUser => 'Вы';
+
+  @override
+  String get awbotComputerRoleAssistant => 'Ассистент';
+
+  @override
+  String awbotHostConversationTitle(String host) {
+    return 'Диалог с $host';
+  }
+
+  @override
+  String get awbotHostConversationEmpty => 'Компьютеру ещё не отправляли команд';
+
+  @override
+  String get awbotHostConversationHint => 'Отправить компьютеру ещё одну команду';
+
+  @override
   String get androidBackgroundProtectionTitle => 'Усиленная защита в фоне';
 
   @override
@@ -29700,6 +30123,9 @@ class L10nRu extends L10n {
   @override
   String get searchKwAgentChannels =>
       'свой канал,сторонний канал,ретранслятор,агрегатор,API-ключ,официальный вход,OAuth,локальный шлюз,сменить канал';
+
+  @override
+  String get searchKwAWBot => 'AWBot,телефон,код сопряжения,платформа,сопряжение,удалённые команды';
 
   @override
   String get selfUpdateTransport => 'Способ установки';

@@ -7795,6 +7795,774 @@ abstract class L10n {
   /// **'未能确认操作结果。先核实结果；已派发的命令不要自动重试。'**
   String get androidShellErrorUnknown;
 
+  /// No description provided for @awbotTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'AWBot 手机'**
+  String get awbotTitle;
+
+  /// No description provided for @awbotSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'平台派发指令到这台手机，由本机 Agent 执行。'**
+  String get awbotSubtitle;
+
+  /// No description provided for @awbotSectionLink.
+  ///
+  /// In zh, this message translates to:
+  /// **'平台连接'**
+  String get awbotSectionLink;
+
+  /// No description provided for @awbotSectionDevice.
+  ///
+  /// In zh, this message translates to:
+  /// **'这台手机'**
+  String get awbotSectionDevice;
+
+  /// No description provided for @awbotSectionCommands.
+  ///
+  /// In zh, this message translates to:
+  /// **'最近指令'**
+  String get awbotSectionCommands;
+
+  /// No description provided for @awbotStatusUnpaired.
+  ///
+  /// In zh, this message translates to:
+  /// **'未连接平台'**
+  String get awbotStatusUnpaired;
+
+  /// No description provided for @awbotStatusStarting.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在连接平台…'**
+  String get awbotStatusStarting;
+
+  /// No description provided for @awbotStatusOnline.
+  ///
+  /// In zh, this message translates to:
+  /// **'已连接平台'**
+  String get awbotStatusOnline;
+
+  /// No description provided for @awbotStatusRetrying.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在重连平台…'**
+  String get awbotStatusRetrying;
+
+  /// No description provided for @awbotStatusStopped.
+  ///
+  /// In zh, this message translates to:
+  /// **'已暂停'**
+  String get awbotStatusStopped;
+
+  /// No description provided for @awbotStatusOnlineHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'平台派发的指令会交给本机 Agent 执行。'**
+  String get awbotStatusOnlineHint;
+
+  /// No description provided for @awbotStatusUnpairedHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'在平台点「扫码配对」，用手机扫二维码即可，不需要登录。'**
+  String get awbotStatusUnpairedHint;
+
+  /// No description provided for @awbotSiteAddress.
+  ///
+  /// In zh, this message translates to:
+  /// **'站点地址'**
+  String get awbotSiteAddress;
+
+  /// No description provided for @awbotSiteHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'更换站点会重新开始配对。'**
+  String get awbotSiteHint;
+
+  /// No description provided for @awbotSiteDialogTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'平台站点地址'**
+  String get awbotSiteDialogTitle;
+
+  /// No description provided for @awbotSiteDialogHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'https://awbot.example.com'**
+  String get awbotSiteDialogHint;
+
+  /// No description provided for @awbotAccount.
+  ///
+  /// In zh, this message translates to:
+  /// **'平台账号'**
+  String get awbotAccount;
+
+  /// No description provided for @awbotNotSignedIn.
+  ///
+  /// In zh, this message translates to:
+  /// **'未登录'**
+  String get awbotNotSignedIn;
+
+  /// No description provided for @awbotPoints.
+  ///
+  /// In zh, this message translates to:
+  /// **'积分'**
+  String get awbotPoints;
+
+  /// No description provided for @awbotPairAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'去配对'**
+  String get awbotPairAction;
+
+  /// No description provided for @awbotAllowWake.
+  ///
+  /// In zh, this message translates to:
+  /// **'允许平台唤起本机 Agent'**
+  String get awbotAllowWake;
+
+  /// No description provided for @awbotAllowWakeHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'关闭后，只有引擎已经在运行时才执行平台指令。'**
+  String get awbotAllowWakeHint;
+
+  /// No description provided for @awbotModelSync.
+  ///
+  /// In zh, this message translates to:
+  /// **'平台模型'**
+  String get awbotModelSync;
+
+  /// No description provided for @awbotModelSynced.
+  ///
+  /// In zh, this message translates to:
+  /// **'已同步到本机模型配置'**
+  String get awbotModelSynced;
+
+  /// No description provided for @awbotModelNotSynced.
+  ///
+  /// In zh, this message translates to:
+  /// **'尚未同步'**
+  String get awbotModelNotSynced;
+
+  /// No description provided for @awbotModelSyncError.
+  ///
+  /// In zh, this message translates to:
+  /// **'同步失败：{message}'**
+  String awbotModelSyncError(String message);
+
+  /// No description provided for @awbotRunning.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在执行：{title}'**
+  String awbotRunning(String title);
+
+  /// No description provided for @awbotQueued.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 条在排队'**
+  String awbotQueued(int count);
+
+  /// No description provided for @awbotUnbind.
+  ///
+  /// In zh, this message translates to:
+  /// **'断开连接'**
+  String get awbotUnbind;
+
+  /// No description provided for @awbotUnbindTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'断开与平台的连接？'**
+  String get awbotUnbindTitle;
+
+  /// No description provided for @awbotUnbindBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'手机不再接收平台指令，平台同步过来的模型也会从本机模型配置里移除。'**
+  String get awbotUnbindBody;
+
+  /// No description provided for @awbotUnbound.
+  ///
+  /// In zh, this message translates to:
+  /// **'已断开连接'**
+  String get awbotUnbound;
+
+  /// No description provided for @awbotUnbindFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'断开连接失败：{message}'**
+  String awbotUnbindFailed(String message);
+
+  /// No description provided for @awbotCommandsEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有执行过平台指令。'**
+  String get awbotCommandsEmpty;
+
+  /// No description provided for @awbotCodeTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'连接码'**
+  String get awbotCodeTitle;
+
+  /// No description provided for @awbotCodeRequest.
+  ///
+  /// In zh, this message translates to:
+  /// **'生成连接码'**
+  String get awbotCodeRequest;
+
+  /// No description provided for @awbotCodeHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'在平台的「工作台 → Agent-Bot → AWBot 手机」里输入下面的连接码。'**
+  String get awbotCodeHint;
+
+  /// No description provided for @awbotCodeExpires.
+  ///
+  /// In zh, this message translates to:
+  /// **'10 分钟内有效'**
+  String get awbotCodeExpires;
+
+  /// No description provided for @awbotCodeNew.
+  ///
+  /// In zh, this message translates to:
+  /// **'换一个连接码'**
+  String get awbotCodeNew;
+
+  /// No description provided for @awbotCodeWaiting.
+  ///
+  /// In zh, this message translates to:
+  /// **'等待平台确认…'**
+  String get awbotCodeWaiting;
+
+  /// No description provided for @awbotSignInFirst.
+  ///
+  /// In zh, this message translates to:
+  /// **'先登录平台账号，再生成连接码。'**
+  String get awbotSignInFirst;
+
+  /// No description provided for @awbotUsername.
+  ///
+  /// In zh, this message translates to:
+  /// **'用户名'**
+  String get awbotUsername;
+
+  /// No description provided for @awbotPassword.
+  ///
+  /// In zh, this message translates to:
+  /// **'密码'**
+  String get awbotPassword;
+
+  /// No description provided for @awbotSignedInNotice.
+  ///
+  /// In zh, this message translates to:
+  /// **'已登录平台账号'**
+  String get awbotSignedInNotice;
+
+  /// No description provided for @awbotSignedOut.
+  ///
+  /// In zh, this message translates to:
+  /// **'已退出登录'**
+  String get awbotSignedOut;
+
+  /// No description provided for @awbotPaired.
+  ///
+  /// In zh, this message translates to:
+  /// **'这台手机已连接到平台'**
+  String get awbotPaired;
+
+  /// No description provided for @awbotEngineNotRunning.
+  ///
+  /// In zh, this message translates to:
+  /// **'本机引擎还没运行'**
+  String get awbotEngineNotRunning;
+
+  /// No description provided for @awbotEngineLost.
+  ///
+  /// In zh, this message translates to:
+  /// **'本机引擎断开了，这一轮没有跑完。'**
+  String get awbotEngineLost;
+
+  /// No description provided for @awbotTurnFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'这一轮执行失败'**
+  String get awbotTurnFailed;
+
+  /// No description provided for @awbotNoticeTool.
+  ///
+  /// In zh, this message translates to:
+  /// **'调用工具 {name}'**
+  String awbotNoticeTool(String name);
+
+  /// No description provided for @awbotNoticeApproval.
+  ///
+  /// In zh, this message translates to:
+  /// **'等待在手机上的确认：{name}'**
+  String awbotNoticeApproval(String name);
+
+  /// No description provided for @awbotSessionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'AWBot 平台'**
+  String get awbotSessionTitle;
+
+  /// No description provided for @awbotProviderName.
+  ///
+  /// In zh, this message translates to:
+  /// **'AWBot 平台（自动同步）'**
+  String get awbotProviderName;
+
+  /// No description provided for @awbotSiteMissing.
+  ///
+  /// In zh, this message translates to:
+  /// **'请先填写站点地址'**
+  String get awbotSiteMissing;
+
+  /// No description provided for @awbotDirectMissing.
+  ///
+  /// In zh, this message translates to:
+  /// **'请先与电脑完成直连配对'**
+  String get awbotDirectMissing;
+
+  /// No description provided for @awbotDirectPair.
+  ///
+  /// In zh, this message translates to:
+  /// **'扫码直连电脑'**
+  String get awbotDirectPair;
+
+  /// No description provided for @awbotDirectRepair.
+  ///
+  /// In zh, this message translates to:
+  /// **'扫码添加电脑'**
+  String get awbotDirectRepair;
+
+  /// No description provided for @awbotDirectHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'不依赖平台：扫电脑「手机 AWBot 与主机绑定」里的直连码即可配对'**
+  String get awbotDirectHint;
+
+  /// No description provided for @awbotDirectMultiHost.
+  ///
+  /// In zh, this message translates to:
+  /// **'已配对的电脑都留在列表里；指令与消息只属于当前主机，切换后各看各的'**
+  String get awbotDirectMultiHost;
+
+  /// No description provided for @awbotDirectTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'直连电脑'**
+  String get awbotDirectTitle;
+
+  /// No description provided for @awbotDirectSectionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'配对电脑（同一网络即可，不需要平台）'**
+  String get awbotDirectSectionTitle;
+
+  /// No description provided for @awbotBadgePlatform.
+  ///
+  /// In zh, this message translates to:
+  /// **'平台'**
+  String get awbotBadgePlatform;
+
+  /// No description provided for @awbotBadgeComputer.
+  ///
+  /// In zh, this message translates to:
+  /// **'电脑'**
+  String get awbotBadgeComputer;
+
+  /// No description provided for @awbotBadgeReachable.
+  ///
+  /// In zh, this message translates to:
+  /// **'互通'**
+  String get awbotBadgeReachable;
+
+  /// No description provided for @awbotOfferTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'这台电脑请求把你登录到 {site}'**
+  String awbotOfferTitle(String site);
+
+  /// No description provided for @awbotOfferHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'用电脑备好的一次性票据完成平台登录，不需要账号密码。'**
+  String get awbotOfferHint;
+
+  /// No description provided for @awbotOfferAccept.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录'**
+  String get awbotOfferAccept;
+
+  /// No description provided for @awbotOfferIgnore.
+  ///
+  /// In zh, this message translates to:
+  /// **'忽略'**
+  String get awbotOfferIgnore;
+
+  /// No description provided for @awbotOfferExpired.
+  ///
+  /// In zh, this message translates to:
+  /// **'该登录请求已过期，请重新配对电脑。'**
+  String get awbotOfferExpired;
+
+  /// No description provided for @awbotHostClaimSent.
+  ///
+  /// In zh, this message translates to:
+  /// **'已把本手机的平台绑定提供给电脑（待电脑确认）'**
+  String get awbotHostClaimSent;
+
+  /// No description provided for @awbotDirectHost.
+  ///
+  /// In zh, this message translates to:
+  /// **'电脑'**
+  String get awbotDirectHost;
+
+  /// No description provided for @awbotDirectSend.
+  ///
+  /// In zh, this message translates to:
+  /// **'发送'**
+  String get awbotDirectSend;
+
+  /// No description provided for @awbotDirectPlaceholder.
+  ///
+  /// In zh, this message translates to:
+  /// **'要交给电脑执行的指令'**
+  String get awbotDirectPlaceholder;
+
+  /// No description provided for @awbotDirectUnpair.
+  ///
+  /// In zh, this message translates to:
+  /// **'断开直连'**
+  String get awbotDirectUnpair;
+
+  /// No description provided for @awbotDirectUnpairTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'断开与这台电脑的直连？'**
+  String get awbotDirectUnpairTitle;
+
+  /// No description provided for @awbotDirectUnpairBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'断开后这台电脑的指令台账会被删除、当前连接会断开，之后需要重新扫码配对。'**
+  String get awbotDirectUnpairBody;
+
+  /// No description provided for @awbotDirectUnpaired.
+  ///
+  /// In zh, this message translates to:
+  /// **'已断开与这台电脑的直连'**
+  String get awbotDirectUnpaired;
+
+  /// No description provided for @awbotDirectUnpairFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'断开直连失败：{message}'**
+  String awbotDirectUnpairFailed(String message);
+
+  /// No description provided for @awbotDirectEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂无消息。电脑发来的消息会显示在这里。'**
+  String get awbotDirectEmpty;
+
+  /// No description provided for @awbotDirectPaired.
+  ///
+  /// In zh, this message translates to:
+  /// **'直连已建立，可与电脑互发消息'**
+  String get awbotDirectPaired;
+
+  /// No description provided for @awbotMachineCode.
+  ///
+  /// In zh, this message translates to:
+  /// **'本机机器码 {code}'**
+  String awbotMachineCode(String code);
+
+  /// No description provided for @awbotDirectReplyFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'本机引擎未运行，消息已收到但未执行'**
+  String get awbotDirectReplyFailed;
+
+  /// No description provided for @awbotPeerLinked.
+  ///
+  /// In zh, this message translates to:
+  /// **'消息经电脑的 DSH Remote 连接传输'**
+  String get awbotPeerLinked;
+
+  /// No description provided for @awbotPeerConnecting.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在接入电脑的 DSH Remote 连接…'**
+  String get awbotPeerConnecting;
+
+  /// No description provided for @awbotScanPair.
+  ///
+  /// In zh, this message translates to:
+  /// **'扫码配对'**
+  String get awbotScanPair;
+
+  /// No description provided for @awbotScanPairHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'用手机扫描平台或电脑上的二维码：电脑码把这台电脑的消息、任务与远程会话都连过来；平台码只连接平台。'**
+  String get awbotScanPairHint;
+
+  /// No description provided for @awbotManualPair.
+  ///
+  /// In zh, this message translates to:
+  /// **'手动输入配对码'**
+  String get awbotManualPair;
+
+  /// No description provided for @awbotPairCode.
+  ///
+  /// In zh, this message translates to:
+  /// **'配对码'**
+  String get awbotPairCode;
+
+  /// No description provided for @awbotPairSubmit.
+  ///
+  /// In zh, this message translates to:
+  /// **'配对'**
+  String get awbotPairSubmit;
+
+  /// No description provided for @awbotScanTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'扫码配对电脑'**
+  String get awbotScanTitle;
+
+  /// No description provided for @awbotScanHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'对准电脑上的二维码：配对后这台电脑的消息、任务与远程会话都连到本机。平台的账号二维码也从这里扫。'**
+  String get awbotScanHint;
+
+  /// No description provided for @awbotScanInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'不是有效的配对二维码'**
+  String get awbotScanInvalid;
+
+  /// No description provided for @awbotScanUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'相机不可用，可改用相册里的二维码截图'**
+  String get awbotScanUnavailable;
+
+  /// No description provided for @awbotScanPermission.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有相机权限，请在系统设置里允许后重试'**
+  String get awbotScanPermission;
+
+  /// No description provided for @awbotScanPairing.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在配对…'**
+  String get awbotScanPairing;
+
+  /// No description provided for @awbotScanGallery.
+  ///
+  /// In zh, this message translates to:
+  /// **'从相册选择二维码'**
+  String get awbotScanGallery;
+
+  /// No description provided for @awbotDesktopHost.
+  ///
+  /// In zh, this message translates to:
+  /// **'同时连接的 AWBotDSH 主机'**
+  String get awbotDesktopHost;
+
+  /// No description provided for @awbotCommandsSent.
+  ///
+  /// In zh, this message translates to:
+  /// **'发给电脑的指令'**
+  String get awbotCommandsSent;
+
+  /// No description provided for @awbotCommandSubmitted.
+  ///
+  /// In zh, this message translates to:
+  /// **'已提交'**
+  String get awbotCommandSubmitted;
+
+  /// No description provided for @awbotCommandRunning.
+  ///
+  /// In zh, this message translates to:
+  /// **'执行中'**
+  String get awbotCommandRunning;
+
+  /// No description provided for @awbotCommandBlocked.
+  ///
+  /// In zh, this message translates to:
+  /// **'等待手机确认'**
+  String get awbotCommandBlocked;
+
+  /// No description provided for @awbotApprovalTimeout.
+  ///
+  /// In zh, this message translates to:
+  /// **'等待手机确认超时，指令未执行'**
+  String get awbotApprovalTimeout;
+
+  /// No description provided for @awbotInboundInterrupted.
+  ///
+  /// In zh, this message translates to:
+  /// **'上次执行中断，未重复执行'**
+  String get awbotInboundInterrupted;
+
+  /// No description provided for @awbotSendToHost.
+  ///
+  /// In zh, this message translates to:
+  /// **'向主机发送指令'**
+  String get awbotSendToHost;
+
+  /// No description provided for @awbotSendToHostHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'发给已配对的电脑执行'**
+  String get awbotSendToHostHint;
+
+  /// No description provided for @awbotSendHost.
+  ///
+  /// In zh, this message translates to:
+  /// **'发送到电脑'**
+  String get awbotSendHost;
+
+  /// No description provided for @awbotSendHostEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有配对的电脑，请先扫码直连'**
+  String get awbotSendHostEmpty;
+
+  /// No description provided for @awbotSendToHostPlaceholder.
+  ///
+  /// In zh, this message translates to:
+  /// **'要电脑做的事'**
+  String get awbotSendToHostPlaceholder;
+
+  /// No description provided for @awbotSendToHostRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请先输入要发送的指令'**
+  String get awbotSendToHostRequired;
+
+  /// No description provided for @awbotSendToHostSending.
+  ///
+  /// In zh, this message translates to:
+  /// **'发送中…'**
+  String get awbotSendToHostSending;
+
+  /// No description provided for @awbotCommandWaiting.
+  ///
+  /// In zh, this message translates to:
+  /// **'等待电脑确认'**
+  String get awbotCommandWaiting;
+
+  /// No description provided for @awbotCommandTooLong.
+  ///
+  /// In zh, this message translates to:
+  /// **'指令最长 {count} 字'**
+  String awbotCommandTooLong(int count);
+
+  /// No description provided for @awbotComputerOpen.
+  ///
+  /// In zh, this message translates to:
+  /// **'电脑工作区'**
+  String get awbotComputerOpen;
+
+  /// No description provided for @awbotComputerOpenHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'只读浏览电脑上的工作区、会话与文本记录，不会在电脑上执行任何操作。'**
+  String get awbotComputerOpenHint;
+
+  /// No description provided for @awbotComputerWorkspaces.
+  ///
+  /// In zh, this message translates to:
+  /// **'电脑上的工作区'**
+  String get awbotComputerWorkspaces;
+
+  /// No description provided for @awbotComputerSessions.
+  ///
+  /// In zh, this message translates to:
+  /// **'最近对话'**
+  String get awbotComputerSessions;
+
+  /// No description provided for @awbotComputerTranscript.
+  ///
+  /// In zh, this message translates to:
+  /// **'文本记录'**
+  String get awbotComputerTranscript;
+
+  /// No description provided for @awbotComputerReadOnlyHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'只读镜像：内容是电脑那边的，电脑是唯一事实来源。'**
+  String get awbotComputerReadOnlyHint;
+
+  /// No description provided for @awbotComputerRefresh.
+  ///
+  /// In zh, this message translates to:
+  /// **'刷新'**
+  String get awbotComputerRefresh;
+
+  /// No description provided for @awbotComputerNoWorkspaces.
+  ///
+  /// In zh, this message translates to:
+  /// **'电脑上还没有工作区。'**
+  String get awbotComputerNoWorkspaces;
+
+  /// No description provided for @awbotComputerNoSessions.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个工作区里还没有对话。'**
+  String get awbotComputerNoSessions;
+
+  /// No description provided for @awbotComputerNoTranscript.
+  ///
+  /// In zh, this message translates to:
+  /// **'这条对话还没有文本记录。'**
+  String get awbotComputerNoTranscript;
+
+  /// No description provided for @awbotComputerReadFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'读取失败'**
+  String get awbotComputerReadFailed;
+
+  /// No description provided for @awbotComputerRoleUser.
+  ///
+  /// In zh, this message translates to:
+  /// **'你'**
+  String get awbotComputerRoleUser;
+
+  /// No description provided for @awbotComputerRoleAssistant.
+  ///
+  /// In zh, this message translates to:
+  /// **'助手'**
+  String get awbotComputerRoleAssistant;
+
+  /// No description provided for @awbotHostConversationTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'与 {host} 的对话'**
+  String awbotHostConversationTitle(String host);
+
+  /// No description provided for @awbotHostConversationEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有向这台电脑发送过指令'**
+  String get awbotHostConversationEmpty;
+
+  /// No description provided for @awbotHostConversationHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'继续给这台电脑发指令'**
+  String get awbotHostConversationHint;
+
   /// No description provided for @androidBackgroundProtectionTitle.
   ///
   /// In zh, this message translates to:
@@ -49894,6 +50662,12 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'自定义渠道,第三方渠道,第三方中转,中转站,聚合站,API Key,官方登录,OAuth,本地网关,切换渠道'**
   String get searchKwAgentChannels;
+
+  /// No description provided for @searchKwAWBot.
+  ///
+  /// In zh, this message translates to:
+  /// **'AWBot,手机接入,连接码,平台,配对,远程指令'**
+  String get searchKwAWBot;
 
   /// No description provided for @selfUpdateTransport.
   ///

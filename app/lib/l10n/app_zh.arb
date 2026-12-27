@@ -2550,6 +2550,211 @@
   "androidShellErrorStopped": "本轮已结束或暂停，请重新开启后再试。",
   "androidShellErrorStopFailed": "未确认已停止，请刷新状态并重试停止。",
   "androidShellErrorUnknown": "未能确认操作结果。先核实结果；已派发的命令不要自动重试。",
+  "awbotTitle": "AWBot 手机",
+  "awbotSubtitle": "平台派发指令到这台手机，由本机 Agent 执行。",
+  "awbotSectionLink": "平台连接",
+  "awbotSectionDevice": "这台手机",
+  "awbotSectionCommands": "最近指令",
+  "awbotStatusUnpaired": "未连接平台",
+  "awbotStatusStarting": "正在连接平台…",
+  "awbotStatusOnline": "已连接平台",
+  "awbotStatusRetrying": "正在重连平台…",
+  "awbotStatusStopped": "已暂停",
+  "awbotStatusOnlineHint": "平台派发的指令会交给本机 Agent 执行。",
+  "awbotStatusUnpairedHint": "在平台点「扫码配对」，用手机扫二维码即可，不需要登录。",
+  "awbotSiteAddress": "站点地址",
+  "awbotSiteHint": "更换站点会重新开始配对。",
+  "awbotSiteDialogTitle": "平台站点地址",
+  "awbotSiteDialogHint": "https://awbot.example.com",
+  "awbotAccount": "平台账号",
+  "awbotNotSignedIn": "未登录",
+  "awbotPoints": "积分",
+  "awbotPairAction": "去配对",
+  "awbotAllowWake": "允许平台唤起本机 Agent",
+  "awbotAllowWakeHint": "关闭后，只有引擎已经在运行时才执行平台指令。",
+  "awbotModelSync": "平台模型",
+  "awbotModelSynced": "已同步到本机模型配置",
+  "awbotModelNotSynced": "尚未同步",
+  "awbotModelSyncError": "同步失败：{message}",
+  "@awbotModelSyncError": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "awbotRunning": "正在执行：{title}",
+  "@awbotRunning": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "awbotQueued": "{count} 条在排队",
+  "@awbotQueued": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "awbotUnbind": "断开连接",
+  "awbotUnbindTitle": "断开与平台的连接？",
+  "awbotUnbindBody": "手机不再接收平台指令，平台同步过来的模型也会从本机模型配置里移除。",
+  "awbotUnbound": "已断开连接",
+  "awbotUnbindFailed": "断开连接失败：{message}",
+  "@awbotUnbindFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "awbotCommandsEmpty": "还没有执行过平台指令。",
+  "awbotCodeTitle": "连接码",
+  "awbotCodeRequest": "生成连接码",
+  "awbotCodeHint": "在平台的「工作台 → Agent-Bot → AWBot 手机」里输入下面的连接码。",
+  "awbotCodeExpires": "10 分钟内有效",
+  "awbotCodeNew": "换一个连接码",
+  "awbotCodeWaiting": "等待平台确认…",
+  "awbotSignInFirst": "先登录平台账号，再生成连接码。",
+  "awbotUsername": "用户名",
+  "awbotPassword": "密码",
+  "awbotSignedInNotice": "已登录平台账号",
+  "awbotSignedOut": "已退出登录",
+  "awbotPaired": "这台手机已连接到平台",
+  "awbotEngineNotRunning": "本机引擎还没运行",
+  "awbotEngineLost": "本机引擎断开了，这一轮没有跑完。",
+  "awbotTurnFailed": "这一轮执行失败",
+  "awbotNoticeTool": "调用工具 {name}",
+  "@awbotNoticeTool": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "awbotNoticeApproval": "等待在手机上的确认：{name}",
+  "@awbotNoticeApproval": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "awbotSessionTitle": "AWBot 平台",
+  "awbotProviderName": "AWBot 平台（自动同步）",
+  "awbotSiteMissing": "请先填写站点地址",
+  "awbotDirectMissing": "请先与电脑完成直连配对",
+  "awbotDirectPair": "扫码直连电脑",
+  "awbotDirectRepair": "扫码添加电脑",
+  "awbotDirectHint": "不依赖平台：扫电脑「手机 AWBot 与主机绑定」里的直连码即可配对",
+  "awbotDirectMultiHost": "已配对的电脑都留在列表里；指令与消息只属于当前主机，切换后各看各的",
+  "awbotDirectTitle": "直连电脑",
+  "awbotDirectSectionTitle": "配对电脑（同一网络即可，不需要平台）",
+  "awbotBadgePlatform": "平台",
+  "awbotBadgeComputer": "电脑",
+  "awbotBadgeReachable": "互通",
+  "awbotOfferTitle": "这台电脑请求把你登录到 {site}",
+  "@awbotOfferTitle": {
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "awbotOfferHint": "用电脑备好的一次性票据完成平台登录，不需要账号密码。",
+  "awbotOfferAccept": "登录",
+  "awbotOfferIgnore": "忽略",
+  "awbotOfferExpired": "该登录请求已过期，请重新配对电脑。",
+  "awbotHostClaimSent": "已把本手机的平台绑定提供给电脑（待电脑确认）",
+  "awbotDirectHost": "电脑",
+  "awbotDirectSend": "发送",
+  "awbotDirectPlaceholder": "要交给电脑执行的指令",
+  "awbotDirectUnpair": "断开直连",
+  "awbotDirectUnpairTitle": "断开与这台电脑的直连？",
+  "awbotDirectUnpairBody": "断开后这台电脑的指令台账会被删除、当前连接会断开，之后需要重新扫码配对。",
+  "awbotDirectUnpaired": "已断开与这台电脑的直连",
+  "awbotDirectUnpairFailed": "断开直连失败：{message}",
+  "@awbotDirectUnpairFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "awbotDirectEmpty": "暂无消息。电脑发来的消息会显示在这里。",
+  "awbotDirectPaired": "直连已建立，可与电脑互发消息",
+  "awbotMachineCode": "本机机器码 {code}",
+  "@awbotMachineCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "awbotDirectReplyFailed": "本机引擎未运行，消息已收到但未执行",
+  "awbotPeerLinked": "消息经电脑的 DSH Remote 连接传输",
+  "awbotPeerConnecting": "正在接入电脑的 DSH Remote 连接…",
+  "awbotScanPair": "扫码配对",
+  "awbotScanPairHint": "用手机扫描平台或电脑上的二维码：电脑码把这台电脑的消息、任务与远程会话都连过来；平台码只连接平台。",
+  "awbotManualPair": "手动输入配对码",
+  "awbotPairCode": "配对码",
+  "awbotPairSubmit": "配对",
+  "awbotScanTitle": "扫码配对电脑",
+  "awbotScanHint": "对准电脑上的二维码：配对后这台电脑的消息、任务与远程会话都连到本机。平台的账号二维码也从这里扫。",
+  "awbotScanInvalid": "不是有效的配对二维码",
+  "awbotScanUnavailable": "相机不可用，可改用相册里的二维码截图",
+  "awbotScanPermission": "没有相机权限，请在系统设置里允许后重试",
+  "awbotScanPairing": "正在配对…",
+  "awbotScanGallery": "从相册选择二维码",
+  "awbotDesktopHost": "同时连接的 AWBotDSH 主机",
+  "awbotCommandsSent": "发给电脑的指令",
+  "awbotCommandSubmitted": "已提交",
+  "awbotCommandRunning": "执行中",
+  "awbotCommandBlocked": "等待手机确认",
+  "awbotApprovalTimeout": "等待手机确认超时，指令未执行",
+  "awbotInboundInterrupted": "上次执行中断，未重复执行",
+  "awbotSendToHost": "向主机发送指令",
+  "awbotSendToHostHint": "发给已配对的电脑执行",
+  "awbotSendHost": "发送到电脑",
+  "awbotSendHostEmpty": "还没有配对的电脑，请先扫码直连",
+  "awbotSendToHostPlaceholder": "要电脑做的事",
+  "awbotSendToHostRequired": "请先输入要发送的指令",
+  "awbotSendToHostSending": "发送中…",
+  "awbotCommandWaiting": "等待电脑确认",
+  "awbotCommandTooLong": "指令最长 {count} 字",
+  "@awbotCommandTooLong": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "awbotComputerOpen": "电脑工作区",
+  "awbotComputerOpenHint": "只读浏览电脑上的工作区、会话与文本记录，不会在电脑上执行任何操作。",
+  "awbotComputerWorkspaces": "电脑上的工作区",
+  "awbotComputerSessions": "最近对话",
+  "awbotComputerTranscript": "文本记录",
+  "awbotComputerReadOnlyHint": "只读镜像：内容是电脑那边的，电脑是唯一事实来源。",
+  "awbotComputerRefresh": "刷新",
+  "awbotComputerNoWorkspaces": "电脑上还没有工作区。",
+  "awbotComputerNoSessions": "这个工作区里还没有对话。",
+  "awbotComputerNoTranscript": "这条对话还没有文本记录。",
+  "awbotComputerReadFailed": "读取失败",
+  "awbotComputerRoleUser": "你",
+  "awbotComputerRoleAssistant": "助手",
+  "awbotHostConversationTitle": "与 {host} 的对话",
+  "@awbotHostConversationTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "awbotHostConversationEmpty": "还没有向这台电脑发送过指令",
+  "awbotHostConversationHint": "继续给这台电脑发指令",
   "androidBackgroundProtectionTitle": "增强保活",
   "androidBackgroundProtectionAudioHint": "本机任务退到后台时播放静音音频保活，略增耗电。",
   "androidBackgroundProtectionLocationHint": "借粗略定位保活，略增耗电，不存也不发坐标。关闭只停定位，不撤回系统权限。",
@@ -16673,6 +16878,7 @@
   "searchKwSlimMode": "精简,简洁,收起,隐藏,功能太多,臃肿,伙伴,小屋,酒馆,桌宠,宠物,鲸屿,社区,论坛",
   "searchKwAgents": "Agent,Claude,Codex,Antigravity,agy,外部 Agent,登录 Agent,权限模式,跳过权限",
   "searchKwAgentChannels": "自定义渠道,第三方渠道,第三方中转,中转站,聚合站,API Key,官方登录,OAuth,本地网关,切换渠道",
+  "searchKwAWBot": "AWBot,手机接入,连接码,平台,配对,远程指令",
   "selfUpdateTransport": "安装路线",
   "selfUpdateSystem": "正常安装（默认）",
   "selfUpdateShizuku": "Shizuku",

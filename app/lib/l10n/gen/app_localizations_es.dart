@@ -4420,6 +4420,433 @@ class L10nEs extends L10n {
       'No se pudo confirmar el resultado. Verifícalo primero y nunca reintentes automáticamente un comando ya enviado.';
 
   @override
+  String get awbotTitle => 'Teléfono AWBot';
+
+  @override
+  String get awbotSubtitle =>
+      'La plataforma envía instrucciones a este teléfono; el agente del dispositivo las ejecuta.';
+
+  @override
+  String get awbotSectionLink => 'Conexión con la plataforma';
+
+  @override
+  String get awbotSectionDevice => 'Este teléfono';
+
+  @override
+  String get awbotSectionCommands => 'Instrucciones recientes';
+
+  @override
+  String get awbotStatusUnpaired => 'Sin conexión';
+
+  @override
+  String get awbotStatusStarting => 'Conectando con la plataforma…';
+
+  @override
+  String get awbotStatusOnline => 'Conectado';
+
+  @override
+  String get awbotStatusRetrying => 'Reconectando…';
+
+  @override
+  String get awbotStatusStopped => 'En pausa';
+
+  @override
+  String get awbotStatusOnlineHint => 'Las instrucciones de la plataforma se ejecutan con el agente de este teléfono.';
+
+  @override
+  String get awbotStatusUnpairedHint =>
+      'Toca «Emparejar escaneando», muestra el código QR en la plataforma y escanéalo; no hace falta iniciar sesión.';
+
+  @override
+  String get awbotSiteAddress => 'Dirección del sitio';
+
+  @override
+  String get awbotSiteHint => 'Cambiar el sitio reinicia el emparejamiento.';
+
+  @override
+  String get awbotSiteDialogTitle => 'Dirección del sitio de la plataforma';
+
+  @override
+  String get awbotSiteDialogHint => 'https://awbot.example.com';
+
+  @override
+  String get awbotAccount => 'Cuenta';
+
+  @override
+  String get awbotNotSignedIn => 'Sin sesión iniciada';
+
+  @override
+  String get awbotPoints => 'Puntos';
+
+  @override
+  String get awbotPairAction => 'Emparejar este teléfono';
+
+  @override
+  String get awbotAllowWake => 'Permitir que la plataforma inicie el agente';
+
+  @override
+  String get awbotAllowWakeHint =>
+      'Si está desactivado, las instrucciones solo se ejecutan si el motor ya está en marcha.';
+
+  @override
+  String get awbotModelSync => 'Modelo de la plataforma';
+
+  @override
+  String get awbotModelSynced => 'Sincronizado con los modelos de este teléfono';
+
+  @override
+  String get awbotModelNotSynced => 'Aún no sincronizado';
+
+  @override
+  String awbotModelSyncError(String message) {
+    return 'Error de sincronización: $message';
+  }
+
+  @override
+  String awbotRunning(String title) {
+    return 'En ejecución: $title';
+  }
+
+  @override
+  String awbotQueued(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count en cola',
+      many: '$count en cola',
+      one: '$count en cola',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get awbotUnbind => 'Desconectar';
+
+  @override
+  String get awbotUnbindTitle => '¿Desconectar de la plataforma?';
+
+  @override
+  String get awbotUnbindBody =>
+      'El teléfono dejará de recibir instrucciones de la plataforma, y el modelo sincronizado se quitará de sus ajustes.';
+
+  @override
+  String get awbotUnbound => 'Desconectado';
+
+  @override
+  String awbotUnbindFailed(String message) {
+    return 'Error al desconectar: $message';
+  }
+
+  @override
+  String get awbotCommandsEmpty => 'Aún no hay instrucciones de la plataforma.';
+
+  @override
+  String get awbotCodeTitle => 'Código de emparejamiento';
+
+  @override
+  String get awbotCodeRequest => 'Obtener código';
+
+  @override
+  String get awbotCodeHint => 'Introduce este código en la plataforma en «Workbench → Agent-Bot → Teléfono AWBot».';
+
+  @override
+  String get awbotCodeExpires => 'Válido durante 10 minutos';
+
+  @override
+  String get awbotCodeNew => 'Nuevo código';
+
+  @override
+  String get awbotCodeWaiting => 'Esperando a la plataforma…';
+
+  @override
+  String get awbotSignInFirst => 'Primero inicia sesión en la plataforma, luego obtén un código.';
+
+  @override
+  String get awbotUsername => 'Usuario';
+
+  @override
+  String get awbotPassword => 'Contraseña';
+
+  @override
+  String get awbotSignedInNotice => 'Sesión iniciada en la plataforma';
+
+  @override
+  String get awbotSignedOut => 'Sesión cerrada';
+
+  @override
+  String get awbotPaired => 'Este teléfono está conectado a la plataforma';
+
+  @override
+  String get awbotEngineNotRunning => 'El motor local del dispositivo aún no está en marcha';
+
+  @override
+  String get awbotEngineLost => 'El motor local se desconectó antes de terminar el turno.';
+
+  @override
+  String get awbotTurnFailed => 'El turno falló';
+
+  @override
+  String awbotNoticeTool(String name) {
+    return 'Herramienta: $name';
+  }
+
+  @override
+  String awbotNoticeApproval(String name) {
+    return 'Esperando aprobación en el teléfono: $name';
+  }
+
+  @override
+  String get awbotSessionTitle => 'AWBot';
+
+  @override
+  String get awbotProviderName => 'Plataforma AWBot (sincronizada)';
+
+  @override
+  String get awbotSiteMissing => 'Primero configura la dirección del sitio';
+
+  @override
+  String get awbotDirectMissing => 'Primero empareja un ordenador por enlace directo';
+
+  @override
+  String get awbotDirectPair => 'Escanea para conectar un ordenador';
+
+  @override
+  String get awbotDirectRepair => 'Escanea para añadir un ordenador';
+
+  @override
+  String get awbotDirectHint =>
+      'Sin plataforma: escanea el código directo en la tarjeta de vinculación del teléfono del ordenador';
+
+  @override
+  String get awbotDirectMultiHost =>
+      'Los ordenadores emparejados permanecen en la lista; solo el actual recibe las instrucciones y mensajes del teléfono';
+
+  @override
+  String get awbotDirectTitle => 'Conexión directa';
+
+  @override
+  String get awbotDirectSectionTitle => 'Emparejar un ordenador (misma red, sin plataforma)';
+
+  @override
+  String get awbotBadgePlatform => 'Plataforma';
+
+  @override
+  String get awbotBadgeComputer => 'Ordenador';
+
+  @override
+  String get awbotBadgeReachable => 'Alcanzable';
+
+  @override
+  String awbotOfferTitle(String site) {
+    return 'Este ordenador pide iniciar sesión en $site';
+  }
+
+  @override
+  String get awbotOfferHint =>
+      'El inicio de sesión se completa con el código de un solo uso preparado por el ordenador; no hace falta contraseña.';
+
+  @override
+  String get awbotOfferAccept => 'Iniciar sesión';
+
+  @override
+  String get awbotOfferIgnore => 'Ignorar';
+
+  @override
+  String get awbotOfferExpired => 'Esta solicitud de inicio de sesión caducó; vuelve a emparejar el ordenador.';
+
+  @override
+  String get awbotHostClaimSent =>
+      'El vínculo del teléfono con la plataforma se ofreció al ordenador (esperando su confirmación)';
+
+  @override
+  String get awbotDirectHost => 'Ordenador';
+
+  @override
+  String get awbotDirectSend => 'Enviar';
+
+  @override
+  String get awbotDirectPlaceholder => 'Instrucción para que ejecute el ordenador';
+
+  @override
+  String get awbotDirectUnpair => 'Desconectar el enlace directo';
+
+  @override
+  String get awbotDirectUnpairTitle => '¿Desconectar de este ordenador?';
+
+  @override
+  String get awbotDirectUnpairBody =>
+      'Se borrará el historial de instrucciones de este ordenador y se cerrará la conexión actual; escanea el código otra vez para emparejar.';
+
+  @override
+  String get awbotDirectUnpaired => 'Desconectado de este ordenador';
+
+  @override
+  String awbotDirectUnpairFailed(String message) {
+    return 'Error al desconectar: $message';
+  }
+
+  @override
+  String get awbotDirectEmpty => 'Aún no hay mensajes. Los mensajes del ordenador aparecerán aquí.';
+
+  @override
+  String get awbotDirectPaired => 'Conexión directa establecida; los mensajes van en ambos sentidos';
+
+  @override
+  String awbotMachineCode(String code) {
+    return 'Código de máquina de este teléfono: $code';
+  }
+
+  @override
+  String get awbotDirectReplyFailed => 'El motor local no está en marcha: el mensaje llegó pero no se ejecutó';
+
+  @override
+  String get awbotPeerLinked => 'Los mensajes usan la conexión DSH Remote del ordenador';
+
+  @override
+  String get awbotPeerConnecting => 'Uniéndose a la conexión DSH Remote del ordenador…';
+
+  @override
+  String get awbotScanPair => 'Emparejar escaneando';
+
+  @override
+  String get awbotScanPairHint =>
+      'Escanea el QR de la plataforma o del ordenador: el código del ordenador trae a este teléfono sus mensajes, tareas y sesiones remotas; el de la plataforma solo enlaza la plataforma.';
+
+  @override
+  String get awbotManualPair => 'Introducir el código de emparejamiento';
+
+  @override
+  String get awbotPairCode => 'Código de emparejamiento';
+
+  @override
+  String get awbotPairSubmit => 'Emparejar';
+
+  @override
+  String get awbotScanTitle => 'Escanea para emparejar un ordenador';
+
+  @override
+  String get awbotScanHint =>
+      'Apunta la cámara al QR del ordenador: tras emparejar, sus mensajes, tareas y sesiones remotas llegarán a este teléfono. Los códigos de la plataforma también se escanean aquí.';
+
+  @override
+  String get awbotScanInvalid => 'Este no es un código de emparejamiento válido';
+
+  @override
+  String get awbotScanUnavailable => 'La cámara no está disponible; elige una captura de la galería';
+
+  @override
+  String get awbotScanPermission => 'Falta el permiso de cámara; concedeselo en los ajustes del sistema y reintenta';
+
+  @override
+  String get awbotScanPairing => 'Emparejando…';
+
+  @override
+  String get awbotScanGallery => 'Elegir una imagen QR de la galería';
+
+  @override
+  String get awbotDesktopHost => 'Ordenador AWBotDSH emparejado a la vez';
+
+  @override
+  String get awbotCommandsSent => 'Instrucciones enviadas al ordenador';
+
+  @override
+  String get awbotCommandSubmitted => 'Enviada';
+
+  @override
+  String get awbotCommandRunning => 'En ejecución';
+
+  @override
+  String get awbotCommandBlocked => 'Esperando aprobación en el teléfono';
+
+  @override
+  String get awbotApprovalTimeout =>
+      'Se agotó el tiempo esperando la aprobación en el teléfono; la instrucción no se ejecutó';
+
+  @override
+  String get awbotInboundInterrupted => 'La ejecución anterior se interrumpió; no se volvió a ejecutar';
+
+  @override
+  String get awbotSendToHost => 'Enviar instrucción al ordenador';
+
+  @override
+  String get awbotSendToHostHint => 'Enviar al ordenador emparejado para que la ejecute';
+
+  @override
+  String get awbotSendHost => 'Enviar al ordenador';
+
+  @override
+  String get awbotSendHostEmpty => 'Aún no hay ordenador emparejado; escanea primero un código directo';
+
+  @override
+  String get awbotSendToHostPlaceholder => 'Qué debe hacer el ordenador';
+
+  @override
+  String get awbotSendToHostRequired => 'Primero escribe una instrucción';
+
+  @override
+  String get awbotSendToHostSending => 'Enviando…';
+
+  @override
+  String get awbotCommandWaiting => 'Esperando confirmación en el ordenador';
+
+  @override
+  String awbotCommandTooLong(int count) {
+    return 'Las instrucciones tienen como máximo $count caracteres';
+  }
+
+  @override
+  String get awbotComputerOpen => 'Espacios de trabajo del ordenador';
+
+  @override
+  String get awbotComputerOpenHint =>
+      'Explora de solo lectura los espacios de trabajo, sesiones y registros del ordenador; nada se ejecuta en el ordenador desde aquí.';
+
+  @override
+  String get awbotComputerWorkspaces => 'Espacios de trabajo en el ordenador';
+
+  @override
+  String get awbotComputerSessions => 'Sesiones recientes';
+
+  @override
+  String get awbotComputerTranscript => 'Registro de texto';
+
+  @override
+  String get awbotComputerReadOnlyHint =>
+      'Es un espejo de solo lectura: el contenido vive en el ordenador, que sigue siendo la única fuente de verdad.';
+
+  @override
+  String get awbotComputerRefresh => 'Actualizar';
+
+  @override
+  String get awbotComputerNoWorkspaces => 'El ordenador aún no tiene espacios de trabajo.';
+
+  @override
+  String get awbotComputerNoSessions => 'Este espacio de trabajo aún no tiene sesiones.';
+
+  @override
+  String get awbotComputerNoTranscript => 'Esta sesión aún no tiene registro de texto.';
+
+  @override
+  String get awbotComputerReadFailed => 'No se pudo leer';
+
+  @override
+  String get awbotComputerRoleUser => 'Tú';
+
+  @override
+  String get awbotComputerRoleAssistant => 'Asistente';
+
+  @override
+  String awbotHostConversationTitle(String host) {
+    return 'Charla con $host';
+  }
+
+  @override
+  String get awbotHostConversationEmpty => 'Aún no has enviado instrucciones a este ordenador';
+
+  @override
+  String get awbotHostConversationHint => 'Enviar otra instrucción a este ordenador';
+
+  @override
   String get androidBackgroundProtectionTitle => 'Protección en segundo plano mejorada';
 
   @override
@@ -28898,6 +29325,9 @@ class L10nEs extends L10n {
   @override
   String get searchKwAgentChannels =>
       'canal personalizado,canal de terceros,retransmisor,agregador,clave API,inicio de sesión oficial,OAuth,puerta de enlace local,cambiar canal';
+
+  @override
+  String get searchKwAWBot => 'AWBot,teleéfono,código de emparejamiento,plataforma,emparejar,instrucciones remotas';
 
   @override
   String get selfUpdateTransport => 'Vía de instalación';

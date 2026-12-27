@@ -1,0 +1,207 @@
+{
+  "awbotTitle": "AWBot スマホ",
+  "awbotSubtitle": "プラットフォームがこのスマホに指示を送り、本体のエージェントが実行します。",
+  "awbotSectionLink": "プラットフォーム接続",
+  "awbotSectionDevice": "このスマホ",
+  "awbotSectionCommands": "最近の指示",
+  "awbotStatusUnpaired": "未接続",
+  "awbotStatusStarting": "プラットフォームに接続中…",
+  "awbotStatusOnline": "接続済み",
+  "awbotStatusRetrying": "再接続中…",
+  "awbotStatusStopped": "一時停止中",
+  "awbotStatusOnlineHint": "プラットフォームからの指示はこのスマホ本体のエージェントで実行されます。",
+  "awbotStatusUnpairedHint": "プラットフォームでQRコードを表示させ、このスマホでスキャンするだけでペアリングできます。ログインは不要です。",
+  "awbotSiteAddress": "サイトアドレス",
+  "awbotSiteHint": "サイトを変更するとペアリングをやり直すことになります。",
+  "awbotSiteDialogTitle": "プラットフォームのサイトアドレス",
+  "awbotSiteDialogHint": "https://awbot.example.com",
+  "awbotAccount": "アカウント",
+  "awbotNotSignedIn": "未ログイン",
+  "awbotPoints": "ポイント",
+  "awbotPairAction": "このスマホをペアリング",
+  "awbotAllowWake": "プラットフォームによるエージェント起動を許可",
+  "awbotAllowWakeHint": "オフにすると、エンジンがすでに起動しているときだけプラットフォームの指示を実行します。",
+  "awbotModelSync": "プラットフォームのモデル",
+  "awbotModelSynced": "このスマホのモデル設定に同期済み",
+  "awbotModelNotSynced": "未同期",
+  "awbotModelSyncError": "同期に失敗：{message}",
+  "@awbotModelSyncError": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "awbotRunning": "実行中：{title}",
+  "@awbotRunning": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "awbotQueued": "{count} 件待機中",
+  "@awbotQueued": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "awbotUnbind": "接続を解除",
+  "awbotUnbindTitle": "プラットフォームとの接続を解除しますか？",
+  "awbotUnbindBody": "このスマホはプラットフォームの指示を受け取らなくなり、プラットフォームから同期されたモデルもこのスマホのモデル設定から削除されます。",
+  "awbotUnbound": "接続を解除しました",
+  "awbotUnbindFailed": "接続解除に失敗：{message}",
+  "@awbotUnbindFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "awbotCommandsEmpty": "まだプラットフォームの指示はありません。",
+  "awbotCodeTitle": "接続コード",
+  "awbotCodeRequest": "接続コードを発行",
+  "awbotCodeHint": "プラットフォームの「ワークベンチ → Agent-Bot → AWBot スマホ」でこの接続コードを入力してください。",
+  "awbotCodeExpires": "10分間有効",
+  "awbotCodeNew": "コードを発行し直す",
+  "awbotCodeWaiting": "プラットフォームの確認を待っています…",
+  "awbotSignInFirst": "まずプラットフォームにログインしてから、コードを発行してください。",
+  "awbotUsername": "ユーザー名",
+  "awbotPassword": "パスワード",
+  "awbotSignedInNotice": "プラットフォームにログイン済み",
+  "awbotSignedOut": "ログアウトしました",
+  "awbotPaired": "このスマホはプラットフォームに接続されました",
+  "awbotEngineNotRunning": "本体のエンジンがまだ起動していません",
+  "awbotEngineLost": "ターンが終わる前に本体のエンジンとの接続が切れました。",
+  "awbotTurnFailed": "このターンの実行に失敗しました",
+  "awbotNoticeTool": "ツールを呼び出し：{name}",
+  "@awbotNoticeTool": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "awbotNoticeApproval": "このスマホでの承認を待っています：{name}",
+  "@awbotNoticeApproval": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "awbotSessionTitle": "AWBot",
+  "awbotProviderName": "AWBot プラットフォーム（自動同期）",
+  "awbotSiteMissing": "先にサイトアドレスを入力してください",
+  "awbotDirectMissing": "先にパソコンとダイレクト接続をペアリングしてください",
+  "awbotDirectPair": "スキャンしてパソコンと接続",
+  "awbotDirectRepair": "スキャンしてパソコンを追加",
+  "awbotDirectHint": "プラットフォーム不要：パソコンの「スマホ AWBot とホスト連携」にあるダイレクトコードをスキャンするだけでペアリングできます",
+  "awbotDirectMultiHost": "ペアリング済みのパソコンはリストに残ります。このスマホの指示とメッセージが届くのは現在の1台だけです",
+  "awbotDirectTitle": "ダイレクト接続",
+  "awbotDirectSectionTitle": "パソコンとペアリング（同一ネットワークでOK、プラットフォーム不要）",
+  "awbotBadgePlatform": "プラットフォーム",
+  "awbotBadgeComputer": "パソコン",
+  "awbotBadgeReachable": "相互到達",
+  "awbotOfferTitle": "このパソコンが {site} へのログインを依頼しています",
+  "@awbotOfferTitle": {
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "awbotOfferHint": "パソコンが用意したワンタイムコードでプラットフォームへのログインを完了します。アカウントとパスワードは不要です。",
+  "awbotOfferAccept": "ログイン",
+  "awbotOfferIgnore": "無視",
+  "awbotOfferExpired": "このログイン依頼は期限切れです。パソコンを再度ペアリングしてください。",
+  "awbotHostClaimSent": "このスマホのプラットフォーム連携をパソコンに提示しました（パソコン側の確認待ち）",
+  "awbotDirectHost": "パソコン",
+  "awbotDirectSend": "送信",
+  "awbotDirectPlaceholder": "パソコンに実行させる指示",
+  "awbotDirectUnpair": "ダイレクト接続を解除",
+  "awbotDirectUnpairTitle": "このパソコンとのダイレクト接続を解除しますか？",
+  "awbotDirectUnpairBody": "解除するとこのパソコンの指示履歴が削除され、現在の接続も終わります。再度ペアリングするにはコードをスキャンし直してください。",
+  "awbotDirectUnpaired": "このパソコンとのダイレクト接続を解除しました",
+  "awbotDirectUnpairFailed": "ダイレクト接続の解除に失敗：{message}",
+  "@awbotDirectUnpairFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "awbotDirectEmpty": "まだメッセージはありません。パソコンからのメッセージがここに表示されます。",
+  "awbotDirectPaired": "ダイレクト接続が確立し、メッセージは双方向でやり取りできます",
+  "awbotMachineCode": "このスマホの機械コード {code}",
+  "@awbotMachineCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "awbotDirectReplyFailed": "ローカルエンジンが起動していないため、メッセージは届きましたが実行されませんでした",
+  "awbotPeerLinked": "メッセージはパソコンのDSH Remote接続を経由して届きます",
+  "awbotPeerConnecting": "パソコンのDSH Remote接続に参加しています…",
+  "awbotScanPair": "スキャンしてペアリング",
+  "awbotScanPairHint": "プラットフォームまたはパソコンのQRコードをスキャンしてください。パソコンのコードはそのパソコンのメッセージ・タスク・リモートセッションをこのスマホに届け、プラットフォームのコードはプラットフォームだけを接続します。",
+  "awbotManualPair": "ペアリングコードを手入力",
+  "awbotPairCode": "ペアリングコード",
+  "awbotPairSubmit": "ペアリング",
+  "awbotScanTitle": "スキャンしてパソコンとペアリング",
+  "awbotScanHint": "カメラをパソコンのQRコードに向けると、ペアリング後、そのパソコンのメッセージ・タスク・リモートセッションがこのスマホに届きます。プラットフォームのアカウントQRコードもここからスキャンできます。",
+  "awbotScanInvalid": "有効なペアリングコードではありません",
+  "awbotScanUnavailable": "カメラを利用できません。代わりにギャラリーのQRコード画像を選択してください",
+  "awbotScanPermission": "カメラの権限がありません。システム設定で許可してから再試行してください",
+  "awbotScanPairing": "ペアリング中…",
+  "awbotScanGallery": "ギャラリーからQRコード画像を選択",
+  "awbotDesktopHost": "同時にペアリングしたAWBotDSHパソコン",
+  "awbotCommandsSent": "パソコンに送信した指示",
+  "awbotCommandSubmitted": "送信済み",
+  "awbotCommandRunning": "実行中",
+  "awbotCommandBlocked": "このスマホでの承認待ち",
+  "awbotApprovalTimeout": "このスマホでの承認待ちがタイムアウトし、指示は実行されませんでした",
+  "awbotInboundInterrupted": "前回の実行は中断され、再実行されませんでした",
+  "awbotSendToHost": "パソコンに指示を送信",
+  "awbotSendToHostHint": "ペアリング済みのパソコンに送って実行させます",
+  "awbotSendHost": "パソコンに送信",
+  "awbotSendHostEmpty": "ペアリング済みのパソコンがありません。先にダイレクトコードをスキャンしてください",
+  "awbotSendToHostPlaceholder": "パソコンにやらせること",
+  "awbotSendToHostRequired": "先に指示を入力してください",
+  "awbotSendToHostSending": "送信中…",
+  "awbotCommandWaiting": "パソコン側の確認を待っています",
+  "awbotCommandTooLong": "指示は最大 {count} 文字です",
+  "@awbotCommandTooLong": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "awbotComputerOpen": "パソコンのワークスペース",
+  "awbotComputerOpenHint": "パソコンのワークスペース、セッション、テキスト記録を読み取り専用で閲覧できます。ここからパソコン上で何かが実行されることはありません。",
+  "awbotComputerWorkspaces": "パソコン上のワークスペース",
+  "awbotComputerSessions": "最近のセッション",
+  "awbotComputerTranscript": "テキスト記録",
+  "awbotComputerReadOnlyHint": "読み取り専用のミラーです。内容そのものはパソコンにあり、パソコンが唯一の信頼できる情報源です。",
+  "awbotComputerRefresh": "更新",
+  "awbotComputerNoWorkspaces": "パソコンにはまだワークスペースがありません。",
+  "awbotComputerNoSessions": "このワークスペースにはまだセッションがありません。",
+  "awbotComputerNoTranscript": "このセッションにはまだテキスト記録がありません。",
+  "awbotComputerReadFailed": "読み取れませんでした",
+  "awbotComputerRoleUser": "あなた",
+  "awbotComputerRoleAssistant": "アシスタント",
+  "awbotHostConversationTitle": "{host} との対話",
+  "@awbotHostConversationTitle": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "awbotHostConversationEmpty": "このパソコンに送信した指示はまだありません",
+  "awbotHostConversationHint": "このパソコンにもう一度指示を送る"
+}
