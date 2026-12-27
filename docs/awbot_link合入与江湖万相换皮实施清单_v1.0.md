@@ -321,7 +321,8 @@ App 调用的子路径（均以 `POST $baseUrl/api/public/awbot<suffix>` 发出�
   - 本机内存有限且有 AGENTS.md 内存闸门与「不与 `safe-build` 并发」纪律；
   - **结论：不适合在本机做 Android release 全量构建**（Flutter SDK + Android SDK/NDK/Build-Tools + Gradle 缓存 + 双 ABI runtime rootfs `.work` 解包与压缩中间产物通常需要 **≥30–40 GB** 富余磁盘与 ≥8 GB 内存，且本机同时跑着生产 `wanxiang-api`/`wanxiang-web`）。
 - **HK 机器**：磁盘富余（47 GB 可用），但总内存仅 **3,623 MB**（available ~2.7 GB）且跑着浏览器验收与别的重要服务，跑 Gradle release 编译 + Flutter 编译有 OOM 风险，且 AGENTS.md 规定 HK 仅作浏览器验收通道。**也不建议直接在 HK 跑重构建**。
-- **推荐方案（请老板拍板构建落点）**：
+- **构建落点裁决（2026-12-27 老板：走 GitHub Actions）**：已新增本 fork 自己的托管 workflow `.github/workflows/apk-hosted.yml`（`ubuntu-24.04`，上游 `runtime.yml` 同规格已验证可行；Flutter `3.47.7` / Gradle `9.3.1` / Temurin 17 全部沿用上游 CI 钉好的 action SHA）。手动触发：`gh workflow run apk-hosted.yml -f flavor=arm64 -f build_type=debug`，产物 `jhwx-<版本>-<abi>-<模式>.apk` + SHA256SUMS 以 artifact 保留 14 天。**debug 无需任何密钥随取随用**；release 需在 repo secrets 配本 fork 新建的签名四件套（`ANDROID_KEYSTORE_BASE64/_PASSWORD/ANDROID_KEY_ALIAS/ANDROID_KEY_PASSWORD`，Phase C 再生成）；beta 稳定 debug 键可选配 `ANDROID_DEBUG_KEYSTORE_BASE64`。推送 GitHub 远端属对外发布，待老板定仓库归属与命名后执行。
+- **推荐方案（历史比选记录）**：
   - 方案一：准备一台独立 x86_64 Linux 构建机（≥8–16 GB RAM、≥60 GB SSD、可访问 npm / Ubuntu 镜像与 pub.dev，装 Flutter 3.47.7 + Android SDK），把 `/srv/jhwx-app` clone 到构建机出 APK；
   - 方案二：使用 GitHub Actions（仓库自带 `.github/workflows/` CI 骨架，`FLUTTER_VERSION` 已 pin）在云端 runner 构建并跑 `packages/awbot_link` 的 `dart test` 与非 golden `flutter test`——但私有签名密钥要放 CI Secrets，且推送代码到远端需老板先批准；
   - 在本机仅做：源码合入、l10n 结构离线校验（`python3 tool/l10n_merge.py --check` 与 JSON/键集脚本）、**不依赖 Flutter 的全仓静态 grep/契约互核**。若仅为跑 `packages/awbot_link` 纯 Dart 单测（只需 Dart SDK，无需 Android SDK），可临时在 `/tmp` 或独立目录放 Dart SDK 跑完即清理（不占 Android 构建空间）——装前再核对 `df -h /` 与内存水位。
