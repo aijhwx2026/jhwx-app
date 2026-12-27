@@ -89,16 +89,21 @@ jobs:
       - name: Build the bundled runtime
         env:
           ABIS: ${{ steps.ctx.outputs.abis }}
-        run: bash runtime/build-runtime.sh $ABIS 2>&1 | tee "$RUNNER_TEMP/runtime-build.log"
+        run: |
+          set -o pipefail
+          if ! bash runtime/build-runtime.sh $ABIS 2>&1 | tee runtime-build.log; then
+            { echo '### runtime build FAILED (tail 60)'; echo '```'; tail -60 runtime-build.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
 
-      # Artifacts of a public repo are anonymously downloadable, so a failure here
-      # is diagnosable without any API token.
+      # The run page is public: the summary tail is readable without any token;
+      # the full log artifact covers deeper digging (login or token needed).
       - name: Upload the runtime build log
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: runtime-build-log
-          path: ${{ env.RUNNER_TEMP }}/runtime-build.log
+          path: runtime-build.log
           if-no-files-found: ignore
           retention-days: 7
 
@@ -192,8 +197,11 @@ jobs:
         run: |
           set -euo pipefail
           args=(--"$MODE" -f "$FLAVOR" --no-star --no-companion --build-name "$VERSION_NAME")
-          tooling/build-apk.sh "${args[@]}" -- \
-            --dart-define=DSH_UPDATE_FEED= --dart-define=DSH_UPDATE_MIRROR=
+          if ! tooling/build-apk.sh "${args[@]}" -- \
+              --dart-define=DSH_UPDATE_FEED= --dart-define=DSH_UPDATE_MIRROR= 2>&1 | tee build-apk.log; then
+            { echo '### build-apk FAILED (tail 60)'; echo '```'; tail -60 build-apk.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
 
       - name: Collect the APKs
         id: assets
