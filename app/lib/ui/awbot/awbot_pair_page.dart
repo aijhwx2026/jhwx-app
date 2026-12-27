@@ -94,7 +94,7 @@ class _AWBotPairPageState extends ConsumerState<AWBotPairPage> {
                     const SizedBox(height: 16),
                     FilledButton.icon(
                       onPressed: _busy ? null : () => unawaited(_scan()),
-                      icon: const Icon(Icons.qr_code_scanner, size: 20),
+                      icon: const Icon(AppIcons.qrCode, size: 20),
                       label: Text(l10n.awbotScanPair),
                     ),
                     const SizedBox(height: 8),
