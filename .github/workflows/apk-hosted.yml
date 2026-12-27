@@ -29,9 +29,14 @@ on:
         required: false
         default: ''
         type: string
+      attach_release:
+        description: Publish the APK as a Release asset (public direct download link)
+        required: false
+        default: true
+        type: boolean
 
 permissions:
-  contents: read
+  contents: write # only for publishing the APK Release asset with GITHUB_TOKEN
 
 concurrency:
   group: apk-hosted-${{ github.ref }}
@@ -61,6 +66,7 @@ jobs:
         env:
           FLAVOR: ${{ inputs.flavor }}
           FROM_INPUT: ${{ inputs.version_name }}
+          BUILD_TYPE: ${{ inputs.build_type }}
         run: |
           set -euo pipefail
           name="${FROM_INPUT#v}"
@@ -72,11 +78,16 @@ jobs:
             all) abis='' ;;
             *) echo 'bad flavor' >&2; exit 1 ;;
           esac
+          if [ "$BUILD_TYPE" = debug ]; then
+            tag="v${name}-debug+${GITHUB_SHA:0:7}"
+          else
+            tag="v${name}"
+          fi
           {
             echo "name=$name"
             echo "abis=$abis"
+            echo "tag=$tag"
           } >> "$GITHUB_OUTPUT"
-
       # Pinned downloads are re-verified by hash every run, so a stale cache is harmless.
       - name: Restore the runtime download cache
         id: runtime-cache
@@ -228,6 +239,27 @@ jobs:
           (cd "$out" && sha256sum "${renamed[@]}" > SHA256SUMS)
           echo "out=$out" >> "$GITHUB_OUTPUT"
           cat "$out/SHA256SUMS"
+
+      - name: Publish the APK as a Release asset
+        if: inputs.attach_release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.ctx.outputs.tag }}
+          VERSION_NAME: ${{ steps.ctx.outputs.name }}
+          MODE: ${{ inputs.build_type }}
+          OUT: ${{ steps.assets.outputs.out }}
+        run: |
+          set -euo pipefail
+          title="江湖万相 $VERSION_NAME ($MODE ${{ inputs.flavor }})"
+          if [ "$MODE" = debug ]; then prerelease=(--prerelease); else prerelease=(); fi
+          gh release view "$TAG" >/dev/null 2>&1 || \
+            gh release create "$TAG" "${prerelease[@]}" --title "$title" \
+              --notes "Actions 构建，commit ${GITHUB_SHA:0:7}；完整源码见本仓库。"
+          gh release upload "$TAG" "$OUT"/jhwx-*.apk "$OUT/SHA256SUMS" --clobber
+          apk=$(basename "$(ls "$OUT"/jhwx-*.apk | head -1)")
+          url="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$apk"
+          echo "### 手机直链：$url" >> "$GITHUB_STEP_SUMMARY"
+          echo "$url"
 
       - name: Remove the signing key
         if: always()
