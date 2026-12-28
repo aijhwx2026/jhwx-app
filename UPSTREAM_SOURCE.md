@@ -49,6 +49,8 @@
 
 该参考副本仅用于在本仓库内做 **AGPL 对 AGPL** 的合入（合并 `packages/awbot_link` 与平台连接胶水层），绝不作为闭源服务端实现的参考材料外发或复制。
 
+**合规补记（2026-12-28）**：`packages/awbot_link/**` 在 Phase A 合入时逐字取自该快照，其后本仓**未改任何逻辑**；本次为 19 个 `.dart` 文件补加 SPDX 许可头与出处说明（仅注释），并把该包登记进 `THIRD_PARTY_NOTICES.md` 的「awbot_link 协议包（AGPL-3.0-or-later）」条目。
+
 ## 三、许可与 clean-room 防火墙（硬边界）
 
 1. **本仓开源 AGPL-3.0**：本仓包含 `dsh-go` 与 `awbot-app`（`packages/awbot_link` 及 App 侧适配代码）的修改/合入成果，整体按 **AGPL-3.0** 发布并公开对应源码（含构建脚本与本说明）。不得把本仓代码标记为闭源或专有许可。

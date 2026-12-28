@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:awbot_link/awbot_link.dart';
@@ -90,6 +91,23 @@ class AWBotUiState {
 /// Booted once from `app.dart`, like the other app-lifetime services, so a paired
 /// phone is already listening before the settings page is ever opened.
 class AWBotController extends Notifier<AWBotUiState> {
+
+  /// 设备自报信息（型号）：配对时随 deviceInfo 上报，平台台账按此显示设备名。
+  /// 取不到不影响配对——平台会回落为「未命名手机」，可在站内台账改名。
+  String _deviceModel = '';
+  bool _deviceInfoLoaded = false;
+
+  Future<void> _ensureDeviceInfo() async {
+    if (_deviceInfoLoaded) return;
+    _deviceInfoLoaded = true;
+    try {
+      final info = await DeviceInfoPlugin().androidInfo;
+      _deviceModel = info.model.trim();
+    } on Object {
+      _deviceModel = '';
+    }
+  }
+
   AWBotStore? _store;
   HttpAWBotTransport? _transport;
   AWBotApi? _api;
@@ -223,6 +241,7 @@ class AWBotController extends Notifier<AWBotUiState> {
     }
     _epoch++;
     await _teardownLink();
+    await _ensureDeviceInfo();
     _open(url);
     final store = _ensureStore();
     await store.writeBaseUrl(url);
@@ -256,7 +275,11 @@ class AWBotController extends Notifier<AWBotUiState> {
     _pairer = AWBotPairer(
       api: _api!,
       store: _ensureStore(),
-      deviceInfo: {'platform': platform, 'clientVersion': AppInfo.version},
+      deviceInfo: {
+        'platform': platform,
+        'clientVersion': AppInfo.version,
+        if (_deviceModel.isNotEmpty) 'model': _deviceModel,
+      },
     );
   }
 

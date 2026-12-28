@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Vendored from the upstream awbot-app snapshot (AGPL-3.0) into the 江湖万相 fork.
+// This license header was added by the fork; no logic was changed in this file.
+// Provenance and change log: ../../THIRD_PARTY_NOTICES.md →「awbot_link 协议包」。
 /// What one turn of the local agent reports back.
 ///
 /// The app bridge maps DSH engine events onto these three; AWBot Link itself never

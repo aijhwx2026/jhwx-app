@@ -232,6 +232,27 @@ Libraries.dev metal-fx, translated to Flutter GLSL.
 
 酒馆引擎里另有几处移植，许可写在各自的文件头或同目录的许可文件里：Fuse.js 7.1.0（Apache-2.0，`packages/dsh_tavern/lib/src/slash/FUSE-LICENSE.txt`）、json-logic-js（MIT，`packages/dsh_tavern/lib/src/state/JSONLOGIC-LICENSE.txt`）、Unicode 16.0.0 数据（Unicode 许可，`packages/dsh_tavern/lib/src/slash/UNICODE-NAME-LICENSE.txt`）、seedrandom 3.0.5（MIT，David Bau，许可原文在 `packages/dsh_tavern/lib/src/macros/macro_engine.dart`）、Handlebars 4.7.9 与 Moment 2.30.1 的有限行为（各自文件头注明）。
 
+### awbot_link 协议包（AGPL-3.0-or-later）
+
+| 项 | 内容 |
+|---|---|
+| 项目 | awbot-app（上游 AIPDD 手机执行体），工作快照 `10a7cfd6f4722923f3c803be9b5741f8b4476265`（无 git 历史），本机只读副本 `/srv/jhwx-app-upstream-ref/awbot-app` |
+| 许可 | AGPL-3.0（上游 LICENSE 为 AGPL v3 正文，含 or-later 条款）；本包文件头标 `SPDX-License-Identifier: AGPL-3.0-or-later` |
+| 版权 | awbot-app 项目及其贡献者（上游源文件本身未带版权行，贡献者见上游快照的提交记录） |
+| 用途 | 手机执行体 ↔ 平台协议包：登录/会话、配对码兑换、令牌保管、心跳取指令、流式进度、终态回执、模型授权同步 |
+| 合入方式 | Phase A 合入时**逐字取自**上游快照（commit `92b61d0`）；2026-12-28 追加 SPDX 许可头与本条出处说明（仅注释，未改任何逻辑） |
+| 文件 | `packages/awbot_link/lib/**` 与 `packages/awbot_link/test/**`（19 个 .dart 文件均已带许可头） |
+| 本仓改动位置 | 平台连接胶水与 UI 在 `app/lib/awbot/**`（本仓原创）；2026-12-28 新增设备型号自报（`deviceInfo.model`），改动不落在本包内 |
+
+### device_info_plus（Apache-2.0）
+
+| 项 | 内容 |
+|---|---|
+| 项目 | device_info_plus（pub.dev，Flutter 官方维护） |
+| 版本 | 13.3.0（见 `app/pubspec.lock`） |
+| 许可 | Apache-2.0 |
+| 用途 | 配对时读取手机型号（`AndroidDeviceInfo.model`），随 `deviceInfo.model` 上报，平台设备台账据此显示设备名 |
+
 ## 二、素材
 
 ### Phosphor Icons（MIT）
