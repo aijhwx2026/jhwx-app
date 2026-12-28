@@ -356,3 +356,14 @@ App 调用的子路径（均以 `POST $baseUrl/api/public/awbot<suffix>` 发出�
 
 - Phase A / Phase C 各自独立 commit，回滚用 `git revert <commit>` 即可；`packages/awbot_link` 与 `lib/awbot` 均为新增目录，`applicationId` 未改前安装的 debug 包卸载即可。
 - 若 Phase C 已改 `applicationId` 为 `com.aijhwx.app` 后再改回旧包名，系统会视为两个不同应用（数据不共享），需卸载新包——因此 **`applicationId` 一经对外发正式版即永久固定，不再变更**。
+
+---
+
+## 八、Phase A 完成回填（2026-12-28）
+
+- 提交序列：`92b61d0` A1 协议包（含参考仓钉版 `pubspec.lock`，缺它会导致 `runner_test` 一项在新版依赖下失败）→ `6aba663` A2 适配层 → `c55378c` A3 UI+六语 l10n → `88ebab5` 设置页接线 → `723f224` 工作流裁剪 → `cce980b` ci.yml iOS 引用清理+金样 4 张 → `ae0302f`/`b01e7dc` 配对页图标修复。
+- 本地验证：`awbot_link` `dart test` 63/63；`dart analyze lib/awbot lib/ui/awbot + 接线文件` 无告警；`l10n_merge.py`（merge+gen-l10n）与 `--check` 通过；`l10n_scan` 0 违规；金样 `git diff --name-status c642005 -- 'app/test/*.png' | grep '^D'` 为空（1,072 张零删除，仅 4 张 M：`settings_hub_full_{dark,light}`、`settings_bottom_{dark,light}`，均为 hosts 分组新增「AWBot 手机」行所致）。
+- CI（GitHub Actions，commit `b01e7dc`）：analyze / 生成文件检查 / Flutter 0–9 全部分片 / page·visit 拆分片 / Android JVM 全绿；仅 fork 既有失败 `Runtime, bridge and memory replay`（Phase A 之前的 `e63339f1` 轮即红，与本批无关，待专项）。一轮 `Flutter 6` 失败经本地整分片复跑证伪，属 CI 偶发。
+- 产物：Release `v2.3.3-debug+b01e7dc`，`jhwx-2.3.3-arm64-debug.apk` 388,599,240B，SHA256 `58d8fa96ddd8876bed457cd909432507865d696becc406047b3307de83e9a2cf`；国内镜像 `https://dl.aijhwx.com/downloads/jhwx-2.3.3-arm64-debug-b01e7dc.apk`（HK 回源，端到端哈希一致，EOCD 完整）。
+- 本地金样重渲染环境要点：`/run/user/0` tmpfs 仅 727M 会致 "target device is full"，跑 `flutter test` 前需 `XDG_RUNTIME_DIR=/var/tmp/xdg-run TMPDIR=…`；字体须按 CI 钉版（NotoSansCJK 20230817+repack1-3 的 Regular/Bold/Light ttc + NotoColorEmoji v2.051，哈希 `72a635cb…e27b`）。
+- 遗留：① `Runtime replay` 既有红待查（多为 fork 缺 vars/secrets）；② 概览卡「已扫码登录平台」分支未移植（dsh-go 2.3.3 卡片结构已改为账户阶段制，列入 Phase C 换皮时一并裁决）；③ 扫描页交棒电脑配对页因 `Route<void>` 拿不到结果，采用「返回即恢复扫描」，真机验收时看体验再定是否换路；④ 真机安装与配对全链路联调（需老板手机 + dev 后端 S0 抓包并行推进）。
